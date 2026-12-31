@@ -1,0 +1,154 @@
+# name|count|boxes in image px, first box sets the size|colour ramps|corners|outline|shading and notes
+Void backdrop|1|0,0,474,30|void #3b282c|none|none|One flat colour. No stars, no gradient
+Main roof, shaded slope|1|118,45,290,262|roof_shade + #40262e lines|courses curve, tiles wobbly|#40262e|5 tones placed per tile, no light direction inside a tile
+Main roof, left tail|1|6,82,135,212|roof_shade|sweeping concave curve|#40262e|Tiles stretch into long smears near the tip
+Main roof tile-end row, left|1|7,176,75,214|tan, roof_shade|small round nubs|#40262e|About 12 nubs, one light tone and one dark each
+Cream ridge cap|1|150,32,285,132|roof_lit top 2 tones|clipped tiles|#844c20 joints, none against void|Two tile rows, joints every 7-10 art px
+Gable edge trim, cream and tan strips|1|205,125,287,260|roof_lit, wood_lit|wobbly|#632c14|3 thin strips side by side, broken highlights
+Right eave tip|1|284,117,353,170|roof_lit, wood_shade|upturned curve, round end|#371811|About 14 tile ends, light and mid alternate
+Cream gable roof, lit slope|1|64,108,182,280|roof_lit|courses bow downward|#5d4722|3-4 tones, odd tiles darker; right edge fades to a shade tone
+Gable roof thick ridge cap|1|64,110,181,195|roof_lit #ecd3a4 + #b79b7d underside|clipped blocks|#5d4722|Top face light, front lip 2 tones darker
+Brick chimney|1|115,79,162,131|stone_lit, bark, orange|sharp, bricks wobbly|#632c14|3 faces: orange cap, red-brown left, bright right
+Left gable wall, plank siding|1|24,190,138,385|wood_shade|straight verticals|#4e1d1b|Boards 2-4 art px wide, neighbours differ by 1 tone
+Left wall trim beams|4|30,262,100,325;50,200,98,240|wood_shade #835550 top edge|straight|#4e1d1b|1px light top edge, dark lower edge
+Left wall window|1|60,212,94,262|red_pink #ac5d5e, wood_shade|sharp|#4e1d1b|4 panes, top pair pink, bottom pair dark
+Left eave beam|1|12,186,76,216|wood_shade, line|straight|#371811|2 tones
+Wall bow or bone shape|1|32,223,52,239|wood_shade #976c62|round ends|#4e1d1b|Flat, 2 tones
+Wall basket|1|26,241,47,263|orange|round|#632c14|3 tones, brightest prop on the dark wall
+Wall disc|1|105,264,118,283|wood_shade, orange|round 1,1 steps|#4e1d1b|2 tones and a small face-like mark
+Small ball under disc|1|106,284,114,292|bark|round|none|2 tones
+Blue-violet wall panel|1|105,294,120,322|roof_shade|sharp|#40262e|Shaded blue accent
+Wall lamp or bottle, stacked|1|102,305,113,334|bark, orange|rounded, waisted|#4e1d1b|3 stacked segments
+Grey hood on wall|1|101,342,119,354|slate|half dome|#40262e|2 tones
+Dark oval on wall|1|74,328,84,340|wood_shade|round|none|1 tone lower than the wall
+Pink-grey curved board behind tree|1|72,340,88,374|wood_shade #976c62|curved top|#4e1d1b|2 tones
+Upper right wall|1|232,132,328,235|wood_shade, wood_lit|sharp triangle|#4e1d1b|Planks plus frame
+Upper right windows|2|272,163,294,196;246,177,268,210|red_pink, wood_lit|sharp|#4e1d1b|Lattice of 4-6 panes, light sill 1px #e3a577
+Small grey lattice window|1|304,160,315,176|slate, line|arched top|#371811|Grey accent, 5 art px wide
+Balcony beams|3|215,178,330,248|wood_lit, orange|straight|#632c14|3 stacked beams, bright 1px top edge
+Porch roof planks, lit|1|155,225,332,316|wood_lit, orange|straight|#8e5530|About 14 planks, 3 art px each, joints offset
+Porch roof planks, shaded corner|1|152,262,200,290|wood_shade|straight|#5e2c29|Same planks in shade of the gable
+Porch roof cross battens|3|172,277,214,305;242,240,268,260;246,264,262,278|orange #f4bc6e|sharp|#8e5530|1px light line, breaks plank rhythm
+Porch roof beam with dentils|1|137,244,332,328|bark, line|sharp|#371811|Small blocks every 3-4 art px along the front
+Yellow sack, front|1|211,243,251,278|orange|round, lumpy|#632c14|5 tones, soft light spot, strokes at the shaded end
+Yellow sack, back|1|258,213,308,247|orange|round, lumpy|#632c14|Same recipe, larger
+Ribbed jar|1|196,266,210,288|leaf, tan|round|#5d4722|4 ribs, 3 tones
+Round plate|1|151,273,170,291|white, plant|round 2,1,1,2|#371811|Thick white rim, green-tan centre
+Pink framed picture|1|140,294,161,318|red_pink, line|sharp|#371811|Partly hidden; pink 2px frame
+Grey hanging funnel|1|166,308,182,332|slate|flared|#40262e|2 tones
+Dark counter|1|168,305,248,364|wood_shade|sharp|#371811|Top one tone lighter than front; 7 small front panels
+Round dishes in shade|2|276,264,304,284;294,290,306,302|wood_shade|round|#4e1d1b|Low contrast, reads as clutter
+White box, left|1|131,328,171,370|white|clipped 1px, soft|#844c20, thin|Top L.96, right .88, left .77; 3 lid lines
+White box, right|1|252,283,296,328|white|clipped 1px, soft|#844c20, thin|Same design, pink left face, small tick marks
+Tan crate under white box|1|247,310,293,348|tan|sharp|#5d4722|2 faces, 2 tones each
+Red striped cloth under box|1|150,353,173,377|red_pink|loose|#4e1d1b|3 diagonal stripes
+Deck, shaded boards|1|140,340,235,430|wood_shade, stone_shade|sharp|#5e2c29|Boards 5 x 10 art px, purple drift toward the wall
+Deck, lit boards|1|232,335,316,420|tan, roof_lit|sharp|#88533c|Long slabs, 3 tones
+Deck edge trim and corner post|1|160,398,236,436|wood_shade, stone_lit|sharp|#371811|Pale corner cap, step 5 art px high
+Orange loaf shape|1|168,366,198,390|orange, stone_lit|very round|#632c14|Light spot upper left, drips along the front
+Produce crate|1|200,340,268,396|orange, wood_lit|sharp frame|#632c14|Slatted front, open top
+Pale fingers or roots in crate|1|222,344,236,362|white, stone_lit|round tips|#844c20|3 lobes
+Grey ball in crate|1|224,356,242,374|slate|round|#40262e|2 tones
+Dark green-grey cloth in crate|1|239,341,262,362|slate, line|folded|#40262e|3 vertical folds
+Stacked post|1|212,372,238,426|orange, stone_shade|round stones on a dark cube|#632c14|3 stones, then cube
+Corner flower pot|1|213,420,237,440|orange, bark|heart-like|#844c20|Leaf handle at right
+Tan radio|1|279,328,294,346|tan, orange|clipped 1px|#632c14|Dark oval hole
+Red shelf under radio|1|270,338,298,356|red_pink, tan|round left end|#632c14|2 tones and a red stripe
+Brown brick crate|1|292,312,328,344|stone_lit, red_pink|sharp, woven|#632c14|Bricks 3 x 2 art px
+Grey figurines|2|306,290,320,318;294,302,310,322|white, slate|round|#40262e|Black cap on the taller one
+Tan roll on cabinet|1|320,318,342,338|tan, roof_lit|round ends|#5d4722|2 tones
+Tan cabinet|1|322,325,353,362|tan, orange|sharp|#5d4722|3 x 3 dot panel, tiny feet
+Potted cactus|1|293,345,317,395|plant, wood_shade|round tips|#5d4722|3 arms, 2 greens, light left strip
+White awning, front|1|295,195,364,276|white|big round, dripping hem|#844c20 against awning, none on void|3 flat tones, 9 drips along the hem
+White awning, back|1|328,174,402,250|white|big round, dripping hem|none against void|Cloud-like top edge
+Grey-green dots on awnings|5|316,200,324,206;350,226,358,232;354,180,362,185;392,205,398,210;378,250,384,257|grass, slate|round|none|3-4 art px, only marks on the white
+Stall posts and wall|4|322,262,334,316;360,245,372,290;387,232,402,290|wood_shade, wood_lit|straight|#371811|Lit strip on the right side of each post
+Stall counter goods, yellow and green|1|330,262,360,284|orange, plant|lumpy|#632c14|Small clutter
+Blue sign, unreadable text|1|333,273,360,295|sign, teal|round ends|#844c20|Marks look like letters but spell nothing
+Stall platform planks|1|332,290,412,338|wood_lit, wood_shade|sharp|#371811|About 11 planks, 3-4 art px each
+Back step|1|388,262,406,292|wood_lit|sharp|#371811|3 planks
+Pink box|1|370,258,392,287|red_pink, white|clipped 1px|#632c14|Pale lid overhang; right .76, left .69
+White knob above pink box|1|378,252,385,257|slate|round|none|3 art px
+Cream rabbit figure|1|360,272,374,303|white, stone_lit|round|#844c20|Only creature on the ground: 7 x 15 art px
+Small blue bag|1|352,295,362,308|sign, slate|round|#40262e|2 tones
+Potted flowers|1|355,303,373,321|plant, orange|round|#5d4722|2 tones each
+Pole with flag|1|274,65,288,120|wood_lit, bark|round cap|#371811|Left third dark, right third light
+Cloth flag|1|255,83,280,102|stone_lit, wood_lit|flared, curled|#371811|3 tones
+Pole with arms|1|318,89,329,198|wood_lit, bark|round cap|#371811|Same recipe
+Cross arms|3|288,82,303,97;328,106,342,120;306,97,320,110|wood_lit|round ends|#371811|Slope at the scene angle
+Green bulbs|4|300,99,308,108;300,114,308,122;306,110,311,115;302,126,306,132|plant, white|round|none|4 art px, light upper left
+Birds|3|421,122,428,130;433,122,440,128;445,128,452,133|white #ead3b0|arcs|none|3-4 art px, 1-2 px thick
+Hanging orange pot|1|431,210,447,236|orange, bark|round lid, tapered|#632c14|4 tones, highlight right of centre
+Hanging potted plant|1|444,237,460,262|plant, tan|lumpy top|#5d4722|3 greens
+White beads on string|4|437,242,442,250;438,256,441,260;437,266,441,270|slate, white|round|none|2-3 art px
+Bare branch and white knob|1|462,199,474,260|bark, white|curved|#371811|Tree cropped by the picture edge
+Back fence|1|402,233,460,313|wood_lit, bark|round post tops|#371811|2 rails, bright 1px top edge
+Round bush|1|429,284,444,300|leaf|round|#5d4722|3 tones, soft shadow left
+Bush by back fence, grass blades|6|408,275,432,292;446,292,452,304;462,300,468,316|grass #95a16b|pointed|none|Blades 4-6 art px tall
+Blue canopy|1|375,318,474,388|teal|soft round, scalloped hem|#5d4722 above, #6a696f below|Top flat, side 1 tone; faint tan streaks
+Canopy scallops|9|378,350,474,388|teal #93ada8|round scallops|#5d4722|Each about 9-10 art px wide
+Canopy poles|4|374,350,379,424;391,376,396,404;446,384,451,466|wood_shade, line|straight|#371811|2-3 art px thick, 2 tones
+Yellow under-hem trim|1|440,376,474,392|orange, sand|scalloped|#844c20|Peeks out under the blue
+Hanging planters|2|391,364,410,387;417,372,431,405|wood_lit, plant #686c22|round|#632c14|Strong green used only here
+Cart body|1|386,390,474,460|wood_shade|sharp|#371811|Left side deep purple, right side orange-brown
+Cart boxes|3|388,391,420,418;404,414,422,432|wood_shade|sharp|#371811|Each 1 tone apart
+Cart rails and shelves|2|414,374,474,424;448,424,474,446|orange, wood_lit|straight|#632c14|Light 1px top edges
+Jugs and bowls on cart|4|429,428,446,450;420,412,431,428;442,420,448,428;452,414,466,430|orange, bark|round|#632c14|2-3 tones and one highlight
+Cart wheels|3|384,424,394,435;412,438,422,450;433,455,443,467|line, wood_shade|round|#371811|5 art px, pale hub ring
+Planks behind cart front|1|448,440,474,460|bark, wood_lit|sharp|#632c14|4 short boards
+Cart cast shadow|1|341,386,448,470|grass #9da074|follows object shape|none|Single flat tone, hard edge, falls left
+Ottoman|1|317,438,372,498|orange, bark|rounded 2,2,2,1,1,1|#844c20|Cushion, slab, 4 stub legs; 5 tones
+Ottoman cushion|1|325,440,360,465|orange|clipped, soft|#844c20|Folded front, 1px light line
+Sand patches|2|360,466,416,498;296,458,322,486|sand #faeba5|blobby|none|1 tone, no edge line
+Ground puffs|7|380,464,406,478;384,478,398,490;364,494,380,506;380,492,407,504;355,510,382,524;381,532,407,546;284,440,318,457|grass|2 round lobes|none|About 12 x 6 art px; pale rim, darker base
+Grass V marks|20|278,400,290,406;276,409,286,414;248,421,258,428;316,426,328,433;332,437,342,442;268,460,280,468;398,520,412,528;106,548,120,557;92,566,112,578;54,496,66,503;0,508,10,516;284,596,300,606;338,576,352,584;388,554,398,558;236,412,250,418;234,426,242,432;322,526,330,532;308,436,316,442;260,613,268,618;34,500,48,508|grass #b5bb6e|check mark|none|5-8 x 2-4 art px, spaced 12-30 art px apart
+Tiny grass ticks|14|420,496,424,504;463,502,467,509;318,570,322,576;112,562,116,568;122,568,126,574;420,508,424,512;436,474,440,478;80,455,86,460;112,578,118,582;176,526,182,532;76,548,80,552;156,600,160,606;414,294,420,298;264,610,268,614|grass #b5bb6e|2 x 3 px|none|Single strokes
+Brick path, rising right|1|215,360,392,466|path|nibbled edge|joints #e1a267 only|Joints one tone darker; bricks 5 x 4 art px
+Brick path, falling right|1|160,430,400,582|path|nibbled edge|joints #e1a267 only|Same recipe, runs to the island edge
+Brick path, top right|1|424,308,474,346|path|nibbled edge|joints only|Continues behind the canopy
+Loose path stones, left|1|130,420,166,460|path, sand|round|#d09761|Larger rounded stones
+Path edge shadow|2|330,540,365,575;318,530,330,540|grass #95a16b|follows path|none|1-2 art px dark green on the lower left edge
+Middle fence|1|152,451,207,515|wood_lit, bark|post top 3,5,6|#632c14|3 posts, 2 rails, turns a corner
+Lower right fence|1|318,510,369,579|wood_lit, bark|post top 3,5,6|#632c14|2 posts, 2 rails that sag 1px
+Basket at fence|1|304,513,322,536|wood_lit, plant|sharp|#5d4722|Grey front, green top
+Barrel pot|1|225,446,242,476|orange, bark|round lid with knob|#632c14|3 tones, no cast shadow
+Desk with picture|1|181,487,241,549|wood_lit, wood_shade|clipped 1px|#632c14|Tray, back board, 4 legs
+Picture on desk|1|210,493,227,514|slate, red_pink|sharp|#40262e|White-grey 1px frame, red blur inside
+Papers and tool in tray|3|196,518,212,530;206,514,222,526|slate, orange|sharp|#632c14|Tiny
+Low bench desk|1|146,537,205,589|wood_lit, wood_shade|sharp, tapered foot|#632c14|Arch back with dark hole
+Twig beside low desk|1|176,540,194,552|line|straight|none|1px line
+Slatted bench|1|187,522,311,630|wood_lit, bark|round post tops|#632c14|About 15 back slats, 3 front rails, 3 posts
+Stone kiosk|1|87,444,154,536|stone_lit, stone_shade|wobbly top, straight sides|#632c14|Left face purple, right face warm
+Kiosk stone pattern|40|107,455,153,532|stone_lit|rounded polygons|#88533c|Stones 5-7 art px, 3 tones mixed
+Kiosk yellow disc|1|90,472,103,488|tan, orange|round|#40262e|2 tones
+Kiosk picture plaque|1|122,462,136,480|slate|sharp|#40262e|Pale frame, 3 grey tones
+Heart poster|1|115,475,142,520|sand, orange|clipped 1px|#632c14|Cream sheet, orange heart, 4 corner pins
+Kiosk base slab|1|88,508,159,547|stone_lit #ecd3a4, stone_shade|rounded front|#88533c|Light top, brick rim
+Purple rock by kiosk|1|78,514,92,526|stone_shade|round|#40262e|2 tones
+Table|1|18,450,79,497|wood_lit, wood_shade|clipped 1px|#632c14|Top, right apron, purple left apron, 4 legs
+Basket on table|1|30,439,54,467|stone_lit|round|#632c14|Handle, 4 tones
+Jug with blue mouth|1|54,440,71,461|stone_lit, slate #aa9da8|round|#632c14|Only cool accent on the lawn's left side
+Sticks on table|1|50,431,67,448|wood_shade|round ends|#371811|2 logs
+Bucket on stump|1|34,508,57,551|bark, wood_lit|round rim|#371811|Dark fruit on top
+Wooden slab|1|50,516,90,560|orange, wood_lit|clipped|#632c14|Light top, thin front board, wedge legs
+Big tree crown|1|0,295,80,388|leaf|8-9 round lobes|#5d4722|2 flat tones: left third dark, rest light, wavy border
+Crown highlights|12|40,346,50,354;50,344,58,352;42,357,50,363;28,336,34,342;48,370,54,376|leaf #d2cb72|clumps|none|3-5 art px, light top and dark base
+Tree trunk|1|8,386,60,434|bark, wood_lit|curved, forked|#371811|5 branches, bright stroke right of centre
+Gourd hanging in tree|1|52,390,69,411|bark, orange|round|#632c14|3 tones, highlight lower right
+Tree cast shadow|1|2,418,50,436|grass #9da074|soft blob shape|none|Falls left
+Trunk at left edge|1|0,403,8,445|bark, tan|round|#632c14|Second tree or post, cropped
+Grey rocks and purple earth|1|68,374,100,420|slate, wood_shade|round|none|3 tones, low contrast
+Lettered sign board|1|88,354,140,420|wood_shade, wood_lit|sharp, scroll top|#371811|Raised pseudo letters in 2 rows
+Yellow ball on sign|1|118,383,131,393|orange|round|#632c14|2 tones
+Olive plants on post|2|122,354,134,364;122,368,132,384|plant|round|#5d4722|2 tones
+Bed box|1|71,402,134,450|wood_shade, stone_shade|sharp|#371811|Dark side, open top
+Pale cloth in bed|2|90,420,117,435;76,414,90,426|white, stone_lit|wavy|#40262e|2 tones
+Blue pillow|1|84,408,102,424|slate|pointed oval|#40262e|3 diagonal strokes
+Lawn patch with bright leaves|1|118,440,142,452|grass, plant|blobby|none|Small bright spot
+Orange flower on post|1|158,383,171,412|orange, wood_lit|petals|#632c14|8 petals, 6 art px wide
+Flower planter|1|158,410,182,447|plant, orange, wood_shade|lumpy|#5d4722|Leaf mass on a dark box
+Blue slope behind house|1|0,262,24,290|slate, red_pink|sharp|#40262e|Cropped; reads as another roof
+Brown planks behind house|1|0,284,24,314|wood_shade, tan|sharp|#371811|Cropped
+Island lawn|1|0,330,474,690|grass #dde68d|see fringe|none|80% of lit grass is one single colour
+Prop cast shadows|9|10,466,70,496;62,500,88,516;306,470,346,500;176,526,222,552;182,600,220,628;288,388,302,400;142,570,164,590;160,500,200,518;182,420,216,436|grass #9da074|follow object|none|One flat tone, left side only
+Grass fringe|1|0,506,474,690|grass #95a16b|pointed blades|none|Band 11 art px deep, tips every 3 art px, 4-5 art px tall

@@ -1,0 +1,82 @@
+# id|name|x0,y0,x1,y1 (image px in the 474x711 original)
+roof_main|Main roof, shaded slope|150,40,290,265
+roof_main_left|Main roof, left tail and eave|5,120,135,216
+roof_ridge|Cream ridge cap|150,32,290,135
+roof_eave_right|Right eave tip|284,116,354,170
+roof_gable|Cream gable roof, lit slope|62,106,184,282
+chimney|Brick chimney|113,77,163,133
+wall_left|Left gable wall|23,190,142,340
+window_left|Left wall window|52,205,98,268
+wall_lantern|Wall basket and bow|24,221,53,265
+wall_disc|Wall disc, lamp and blue frame|100,262,122,338
+wall_right|Upper right wall and windows|228,128,330,245
+window_right|Upper right windows|240,150,300,215
+porch_roof|Porch roof planks and dentil beam|135,225,333,330
+hay_1|Yellow sack, front|208,242,252,280
+hay_2|Yellow sack, back|256,211,310,249
+hive_jar|Ribbed jar|194,264,212,292
+plate|Round plate|149,271,172,294
+tri_frame|Pink framed picture|138,292,163,320
+funnel|Grey hanging funnel|164,306,184,334
+counter|Dark counter under porch|166,304,250,366
+white_box_1|White box, left|129,326,172,384
+white_box_2|White box, right, on tan base|247,281,298,352
+awning_1|White awning, front|293,192,366,278
+awning_2|White awning, back|326,173,405,254
+stall|Side stall and platform|318,232,414,340
+sign_blue|Blue sign|331,271,361,297
+pink_box|Pink box|368,250,394,289
+rabbit|Cream rabbit figure|350,270,377,310
+pot_flower|Potted flowers|352,301,375,324
+pole_1|Pole with flag|252,62,304,122
+pole_2|Pole with arm|300,86,344,200
+garland|Green bulbs|297,96,316,132
+birds|Three birds|416,118,454,136
+hang_pot|Hanging orange pot|428,208,450,240
+hang_plant|Hanging plant and beads|434,234,463,275
+branch|Branch with white knob|460,196,474,262
+fence_top|Back fence|400,230,462,316
+bush|Round bush|426,280,448,302
+canopy|Blue canopy|372,314,474,392
+cart|Cart, goods and wheels|380,360,474,470
+cart_shadow|Cart cast shadow|338,384,450,472
+planter_1|Hanging planter|388,360,414,390
+ottoman|Ottoman and cushion|306,436,376,502
+puffs|Ground puffs and sand|352,460,420,550
+puffs_2|Ground puffs, upper|280,436,320,478
+fence_mid|Middle fence|148,448,210,520
+fence_low|Lower right fence|315,506,372,582
+basket_fence|Basket at fence|300,508,328,540
+bin|Barrel pot|222,443,246,482
+school_desk|Desk with picture|178,484,244,554
+low_desk|Low bench desk|142,534,208,592
+bench|Slatted bench|183,520,314,632
+kiosk|Stone kiosk|84,440,162,550
+table|Table with basket and jug|8,429,82,500
+stump_slab|Bucket, stump and slab|32,504,92,562
+tree|Tree|0,293,82,436
+tree_trunk|Tree trunk and gourd|10,384,72,438
+trunk_edge|Trunk at left edge|0,398,14,450
+rocks|Grey rocks and earth|62,370,96,424
+planter_bed|Bed box with blue pillow|68,398,136,454
+sign_board|Lettered sign board|86,352,142,422
+cactus|Potted cactus|290,342,318,398
+radio|Tan radio on red shelf|268,326,300,356
+crate|Produce crate|198,338,272,398
+rug|Orange loaf shape|166,364,200,392
+totem|Stacked post|210,370,240,426
+pot_corner|Corner flower pot|211,418,240,442
+flowerbed|Flower planter|154,382,186,450
+cabinet|Tan cabinet|318,322,356,366
+statues|Grey statues|292,286,322,322
+brick_pile|Brown brick crate|290,312,328,350
+back_edge|Blue slope behind house|0,256,28,314
+deck_shade|Deck, shaded boards|140,340,240,440
+deck_lit|Deck, lit boards and trim|228,318,322,422
+path_a|Brick path, NE run|240,360,392,466
+path_b|Brick path, SE run|230,466,330,546
+path_top|Brick path, top right|420,306,474,350
+grass_marks|Grass V marks|232,398,306,440
+fringe_left|Grass fringe, left|0,516,120,640
+fringe_mid|Grass fringe, corner|150,612,310,694
+fringe_right|Grass fringe, right|340,506,474,620
