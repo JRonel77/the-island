@@ -1,33 +1,146 @@
 # The Island
 
-A farming and crafting game on an island, in pixel art. You wash ashore with nothing. Gather, chop, make fire, cook, build a hut and then a log cabin, grow crops, keep ducks and goats. How things are made follows real science.
+A farming and crafting game on an island, in pixel art. You wash ashore with a few seeds and nothing else. Everything you make follows real science.
 
-![The title page](pictures/title.png)
+![Home Bay, where you start](pictures/beach.png)
 
-## Play
+## [▶ Play now in your browser](https://jronel77.github.io/the-island/)
 
-**[Play in your browser](https://JRonel77.github.io/the-island/)**: nothing to install. The game saves itself in the browser you play in.
+**[Read the guide](https://jronel77.github.io/the-island/guide/)** · [Install](#install) · [Your first day](#your-first-day) · [Controls](#controls) · [What you can do](#what-you-can-do) · [Updates](#updates) · [Coming next](#coming-next)
 
-Or download it:
+> **Early prototype.** You can play it now, but things will change, some parts are missing, and you may meet bugs.
 
-| Your computer | Download | First start |
+## Install
+
+### Any computer, in the browser
+
+The easiest way. Nothing to install.
+
+1. Open the [play page](https://jronel77.github.io/the-island/).
+2. Click **Step ashore**.
+3. Next time, open the same page in the same browser and click **Carry on**.
+
+### Windows 10 or 11
+
+64-bit, 153 MB. **[Download for Windows](https://github.com/JRonel77/the-island/releases/download/v0.1.0/The-Island-Windows.zip)**
+
+1. Download the zip.
+2. Right-click it and choose **Extract All**. The game does not start from inside the zip.
+3. Open the new folder and double-click **The Island.exe**.
+4. If Windows says it protected your PC, click **More info**, then **Run anyway**. You see this because the game is not signed with a paid certificate.
+
+### Mac with an Apple chip
+
+M1 or newer, macOS 13 or newer, 115 MB. **[Download for Mac](https://github.com/JRonel77/the-island/releases/download/v0.1.0/The-Island-Mac-Apple-silicon.zip)**
+
+1. Download the zip, open it, and drag **The Island** into Applications.
+2. Double-click the game. macOS says it could not check it. Click **Done**, not Move to Trash.
+3. Open **System Settings**, then **Privacy & Security**. Scroll down to The Island and click **Open Anyway**.
+4. On macOS 13 or 14: right-click the game and choose **Open** instead. You do this only once.
+
+### Mac with an Intel chip
+
+There is no download for these yet.
+
+1. Click the Apple menu, then **About This Mac**. If it says Intel, this is you.
+2. Play on the [play page](https://jronel77.github.io/the-island/). It is the same game.
+
+### iPhone and iPad
+
+Not tested on a real one yet. Tell us how it goes.
+
+1. Open the [play page](https://jronel77.github.io/the-island/) in Safari.
+2. Tap **Step ashore**.
+3. For an icon, tap Share, then **Add to Home Screen**. The icon can keep its own save, so choose Safari or the icon and stay with it.
+
+### Android phone or tablet
+
+Not tested on a real one yet. Tell us how it goes.
+
+1. Open the [play page](https://jronel77.github.io/the-island/) in Chrome.
+2. Tap **Step ashore**.
+3. For an icon, open the Chrome menu and tap **Add to Home screen**.
+
+### Your saves
+
+The game saves by itself, on your own device. Clearing your browser data deletes browser saves, and some phones do it after a week or more without a visit. To keep a copy or move to another device: **Save data**, **To a file**, then **From a file** on the other device.
+
+## Your first day
+
+You start at Home Bay, beside the beach.
+
+1. **Collect.** Walk along the beach. Pick up sticks, stones and driftwood, and pull nettles. Your hands carry 10 kg.
+2. **Make cord and a knife.** Press **C**, or on a phone tap Bag, then Make. Two nettle stalks make a cord, one stone makes a knife.
+3. **Make an axe.** One stone becomes the axe head. Add a stick and two cords. Now you can chop trees.
+4. **Light a fire.** 4 sticks, 6 stones and a cord. Keep feeding it: a stick burns 45 minutes, driftwood over 7 hours. Fresh logs are too wet to burn.
+5. **Find food and water.** At low water, dig clams out of the sand and spear fish in the rock pools. A spear is 2 sticks and a cord, made at the fire. Roast your catch. Drink from streams, not from the sea.
+6. **Weave a basket.** Three willow rods, cut with the knife. It doubles what you can carry.
+7. **Build a hut.** 4 driftwood, 12 sticks, 8 reeds and 6 cords. Reeds grow at Reed Marsh, a 22-minute walk in game time. Then sleep inside: it is warmer, and nights are cold.
+
+## Controls
+
+| To do this | Computer | Phone |
 |---|---|---|
-| Windows 10 or 11, 64-bit | [The-Island-Windows.zip](https://github.com/JRonel77/the-island/releases/download/v0.1.0/The-Island-Windows.zip) | Unzip everything, open `The Island.exe`. If Windows says it protected your PC: More info, Run anyway |
-| Mac with an Apple chip (M1 or newer), macOS 13 or newer | [The-Island-Mac-Apple-silicon.zip](https://github.com/JRonel77/the-island/releases/download/v0.1.0/The-Island-Mac-Apple-silicon.zip) | Unzip, open it once and click Done, then System Settings, Privacy & Security, Open Anyway |
-| Mac with an Intel chip | Play in the browser | |
+| Walk | Arrow keys, WASD, or click a spot | Tap a spot |
+| Use or pick up | E, Space, or click the thing | Tap the thing |
+| Bag | B | Bag, top right |
+| Make things | C | Bag, then Make |
+| Map, and walk to a place | M | Map, top right |
+| Eat, sleep, wait | V | Tap the four bars |
+| Move, turn or remove a building | E on it. R turns it | Tap the building |
+| Help, saves, title page | H | ?, top right |
+| Sound on or off | N | Title page |
 
-The warnings appear because the programs are not signed with a paid developer account.
+Four bars at the top left: food, water, rest and warmth. Low bars make work take longer. You cannot die. If a bar runs out you faint, lose five hours and wake at home.
 
-## Keys
+## What you can do
 
-Arrow keys, WASD or a click to walk. E, Space or a click to pick up and use things. B bag, C make, M map, H help.
+| | |
+|---|---|
+| ![A thatched hut, a campfire and a drying rack in the woods](pictures/camp.png) | **Survive.** Make stone tools, build a fire and a hut, fish the rock pools, and read the tides and the weather. |
+| ![A goat pen, a duck pen and garden beds](pictures/farm.png) | **Farm.** Grow barley, peas, radishes and onions. Water them, feed the soil with compost, and bake bread. Keep ducks for eggs and goats for milk. |
+| ![Inside a log cabin in the evening, with a bed, a table and a fire](pictures/cabin.png) | **Build a home.** Raise a log cabin step by step, with a fireplace. Walk in, and place the bed, table and other furniture where you like. |
+| ![The map of the island with its 30 places](pictures/map.png) | **Explore.** Find 30 places: forests, a marsh, a hot spring, a bat cave, and a volcano 905 m high. |
 
-![Home Bay](pictures/home-bay.png)
+- Fire clay pots, boil water, cook stew, and dry, smoke or salt food for later
+- Burn charcoal, melt green stone into copper, and cast better tools
+- Clear trees, rocks and bushes to make room. The forest grows back by its own rules
+- Build a storage hut. Everything in its range can be used without carrying it
+- Make buildings longer, move them, turn them, or take them down and get half back
+
+## Updates
+
+In the browser, reload the page to get the newest version. For Windows and Mac, download again and replace the old one. Your saves stay.
+
+### 0.1.0, 31 December 2026
+
+The first version to share.
+
+- The whole island to walk, with day, night, tides, rain and seasons
+- Stone and copper tools, food that keeps, farming, ducks and goats
+- Huts, storage huts and log cabins you can walk into and furnish
+- A title page, four saves, and saves you can move between devices
+- Play page, Windows program and Mac app
+
+## Coming next
+
+This is the plan, not a promise. The order can change, and there are no dates yet.
+
+| When | What | |
+|---|---|---|
+| Next | **Across the river** | A bridge, the west side of the island, and boats. |
+| Then | **Bronze and the deep mine** | Tin from the west makes bronze. Bronze tools, mine props and a pump open the mine. |
+| Then | **The trading boat** | A dock, fair trades, and new animals: hens, sheep and a cow. |
+| Later | **Iron** | A tall furnace, a forge, iron tools and a plough. |
+| Later | **Water power and glass** | A water wheel, a mill, a saw, glass and a glasshouse. |
+| Later | **More life** | Ducklings and kids, honeybees, wild boar, snow and the look of each season. |
+
+## Found a bug?
+
+Tell the person who sent you the game, or [write it down on GitHub](https://github.com/JRonel77/the-island/issues). Say what you did, what happened, and which device you use. A screenshot helps a lot.
 
 ## How it is made
 
-The game is one HTML file with no outside parts. Its pictures are drawn by the Python scripts in `tools/`, its code is in `island/src/`. [PROJECT.md](PROJECT.md) lists every file, [island/ISLAND.md](island/ISLAND.md) is the design of the island.
+The game is one HTML file with no outside parts. Its pictures are drawn by the Python scripts in `tools/`, its code is in `island/src/`. [PROJECT.md](PROJECT.md) lists the files, [island/ISLAND.md](island/ISLAND.md) is the design of the island. The picture that set the first style is not included, so the few scripts that measure it (`tools/01` to `07`) do not run from this copy.
 
-The picture that set the first style is not included, so the few scripts that measure it (`tools/01` to `07`) do not run from this copy.
-
-An early version, made by one person together with Claude. The Windows and Mac programs use [Electron](https://www.electronjs.org).
+Made by one person together with Claude. The Windows and Mac programs use [Electron](https://www.electronjs.org).
