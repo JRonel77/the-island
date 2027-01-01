@@ -13,10 +13,10 @@ def lg(p, z, lit, seed): return logs(p, z-B, lit, seed)[0]
 roof = lambda u: RZ-K*np.abs(u-UC)
 door = lambda u, z: (u > D0) & (u < D1) & (z < DH)
 def frame(): return Iso(170, 220, 30, 162)
-def stone_ring(s, top=B, gap=True):
+def stone_ring(s, top=B, gap=True, way=None):
     """the foundation: a ring of field stones, open at the door"""
     s.put('T', 1, lambda u, v, z: (u >= .1) & (u <= U-.1) & (v >= V0+.1) & (v <= V-.02), floor)
-    s.put('R', V0+TH, lambda u, v, z: (u >= TH) & (u <= U-TH) & (z >= 1) & (z < top), lambda u, v, z: stones(u*14, z, True, 6, 5.)); s.put('L', U-TH, lambda u, v, z: (v >= V0+TH) & (v <= V-TH) & (z >= 1) & (z < top), lambda u, v, z: stones(v*12, z, False, 7, 5.))
+    s.put('R', V0+TH, lambda u, v, z: (u >= TH) & (u <= U-TH) & (z >= 1) & (z < top), lambda u, v, z: stones(u*14, z, True, 6, 5.)); s.put('L', U-TH, lambda u, v, z: (v >= V0+TH) & (v <= V-TH) & (z >= 1) & (z < top) & (~((v > way[0]) & (v < way[1])) if way else True), lambda u, v, z: stones(v*12, z, False, 7, 5.))
     ring = lambda u, v, z: (u >= 0) & (u <= U) & (v >= V0) & (v <= V) & ((u < TH) | (u > U-TH) | (v < V0+TH) | (v > V-TH)) & ~((u > D0) & (u < D1) & (v > V-TH-.1))
     if top <= B: s.put('T', top, ring, lambda u, v, z: stones(u*14+40, v*12+9, True, 9, 5.))
     s.put('L', 0, lambda u, v, z: (v >= V0) & (v <= V) & (z >= 0) & (z < B), lambda u, v, z: stones(v*12, z, False, 4, 5.)); s.put('R', V, lambda u, v, z: (u >= 0) & (u <= U) & (z >= 0) & (z < B) & ~((u > D0) & (u < D1)), lambda u, v, z: stones(u*14, z, True, 3, 5.))
@@ -108,15 +108,22 @@ def cabin(stage, chim='', lit=False):
     return s.outline().trim()
 # ---------- inside: the roof and the front walls are taken away
 HEARTH = (1.36, 2.64, V0+TH, V0+TH+.5)
-def inside(chim='', f=None):
-    s = frame(); stone_ring(s, B+.1)
-    s.put('R', V0+TH, lambda u, v, z: (u >= TH) & (u <= U-TH) & (z >= B) & (z < WT), lambda u, v, z: lg(u*14+30, z, True, 8)); s.put('L', U-TH, lambda u, v, z: (v >= V0+TH) & (v <= V-TH) & (z >= B) & (z < WT), lambda u, v, z: lg(v*12+60, z, False, 9))
+def inside(chim='', f=None, way=None):
+    """way: a side room opens in the right wall. That wall is then cut down to its stones, so that you see into the room behind it"""
+    s = frame(); stone_ring(s, B+.1, way=way); tall = way is None
+    s.put('R', V0+TH, lambda u, v, z: (u >= TH) & (u <= U-TH) & (z >= B) & (z < WT), lambda u, v, z: lg(u*14+30, z, True, 8))
     t = lambda f_: lambda u, v, z: (lambda q: np.select([q < .2, q < .55, q < .8], [C['wl1'], C['wl4'], C['wl3']], C['wl1']))(f_(u, v))
-    s.put('T', WT, lambda u, v, z: (v >= V0) & (v <= V0+TH) & (u >= 0) & (u <= U), t(lambda u, v: (v-V0)/TH)); s.put('T', WT, lambda u, v, z: (u >= U-TH) & (u <= U) & (v >= V0) & (v <= V), t(lambda u, v: 1-(u-U+TH)/TH))
+    s.put('T', WT, lambda u, v, z: (v >= V0) & (v <= V0+TH) & (u >= 0) & (u <= U), t(lambda u, v: (v-V0)/TH))
     sawn = lambda f_: lambda u, v, z: (lambda i, q: np.where(q < .16, C['ln3'], np.where(q > .8, C['wl3'], np.where(np.abs(f_(u, v)-.5) < .18, C['wl3'], C['wl5']))))(logs(u*0, z-B)[1], ((z-B) % 6.7)/6.7)
-    s.put('R', V0+TH, lambda u, v, z: (u >= 0) & (u <= TH) & (z >= B) & (z < WT), sawn(lambda u, v: u/TH)); s.put('L', U-TH, lambda u, v, z: (v >= V-TH) & (v <= V) & (z >= B) & (z < WT), sawn(lambda u, v: (v-V+TH)/TH))
-    s.put('L', 0, lambda u, v, z: (v >= V0) & (v <= V0+TH) & (z >= 0) & (z < WT), lambda u, v, z: lg(v*12, z, False, 2)); s.put('R', V, lambda u, v, z: (u >= U-TH) & (u <= U) & (z >= 0) & (z < WT), lambda u, v, z: lg(u*14, z, True, 4))
-    [hole(s, 'L', U-TH, 2.3+q, 3.3+q, B+13, B+25) for q in np.arange(0, V-4.6, 2.)]
+    s.put('R', V0+TH, lambda u, v, z: (u >= 0) & (u <= TH) & (z >= B) & (z < WT), sawn(lambda u, v: u/TH)); s.put('L', 0, lambda u, v, z: (v >= V0) & (v <= V0+TH) & (z >= 0) & (z < WT), lambda u, v, z: lg(v*12, z, False, 2))
+    if tall:
+        s.put('L', U-TH, lambda u, v, z: (v >= V0+TH) & (v <= V-TH) & (z >= B) & (z < WT), lambda u, v, z: lg(v*12+60, z, False, 9)); s.put('T', WT, lambda u, v, z: (u >= U-TH) & (u <= U) & (v >= V0) & (v <= V), t(lambda u, v: 1-(u-U+TH)/TH)); s.put('L', U-TH, lambda u, v, z: (v >= V-TH) & (v <= V) & (z >= B) & (z < WT), sawn(lambda u, v: (v-V+TH)/TH))
+        s.put('R', V, lambda u, v, z: (u >= U-TH) & (u <= U) & (z >= 0) & (z < WT), lambda u, v, z: lg(u*14, z, True, 4)); [hole(s, 'L', U-TH, 2.3+q, 3.3+q, B+13, B+25) for q in np.arange(0, V-4.6, 2.)]
+    else:
+        st = lambda u, v, z: stones(u*14+40, v*12+9, True, 9, 5.); on = lambda v: (v < way[0]) | (v > way[1])
+        s.put('T', LOW, lambda u, v, z: (u >= U-TH) & (u <= U) & (v >= V0+TH) & (v <= V) & on(v), st); s.put('T', 1, lambda u, v, z: (u >= U-TH) & (u <= U+.02) & ~on(v), floor)
+        s.put('R', way[0], lambda u, v, z: (u >= U-TH) & (u <= U) & (z >= 1) & (z < LOW), lambda u, v, z: stones(u*14, z, True, 12, 5.)); s.put('R', V, lambda u, v, z: (u >= U-TH) & (u <= U) & (z >= 0) & (z < LOW), lambda u, v, z: stones(u*14, z, True, 3, 5.))
+        s.put('R', V0+TH, lambda u, v, z: (u >= U-TH) & (u <= U) & (z >= B) & (z < WT), sawn(lambda u, v: (u-U+TH)/TH)); [s.post(U-TH/2, v0, 0, 15, 5) for v0 in (way[0]-.1, way[1]+.12)]
     if chim:
         a, b, c, d = HEARTH; h = 40 if chim == 'h' else WT; m = (a+b)/2
         s.put('R', d, lambda u, v, z: (u >= a+np.maximum(0, z-26)*.012) & (u <= b-np.maximum(0, z-26)*.012) & (z >= 1) & (z < h) & ~((np.abs(u-m) < .4) & (z < 13+5*np.sqrt(np.clip(1-((u-m)/.4)**2, 0, 1)))), lambda u, v, z: stones(u*14+20, z, True, 3)); s.put('L', a, lambda u, v, z: (v >= c) & (v <= d) & (z >= 1) & (z < 26), lambda u, v, z: stones(v*12+90, z, False, 8)); s.put('T', 26, lambda u, v, z: (u >= a) & (u <= b) & (v >= c) & (v <= d), 'sl3')
@@ -125,12 +132,14 @@ def inside(chim='', f=None):
         s.box(a-.1, d-.05, b+.1, d+.14, 24, 27, 'wl5', 'wl3', 'ws2', hi='wl5'); s.box(a-.06, d, b+.06, d+.3, 1, 3, 'sl3', 'sl1', 'ss0', hi='sl4', occ=False)
     s.lines()
     if chim and f is not None: x, y = s.P((a+b)/2, d-.12, 3); flame(s, x, y, (12, 10, 13, 11)[f % 4], 9, f+3)
-    return s.outline().trim()
-def front():
-    """the two front walls, cut down to one log so that you can see in"""
+    return (s.outline() if tall else AH.passage(s, 1, lambda u, v: (u > U-.1) & (v > way[0]) & (v < way[1]))).trim()
+def front(way=None):
+    """the two front walls, cut down to one log so that you can see in. way: a side room opens in the left one"""
+    on = lambda v: (v < way[0]) | (v > way[1]) if way else v > -9
     s = frame(); t = lambda f_: lambda u, v, z: (lambda q: np.select([q < .2, q < .55, q < .8], [C['wl1'], C['wl5'], C['wl4']], C['wl1']))(f_(u, v))
-    s.put('L', 0, lambda u, v, z: (v >= V0+TH) & (v <= V) & (z >= 0) & (z < B), lambda u, v, z: stones(v*12, z, False, 4, 5.)); s.put('R', V, lambda u, v, z: (u >= 0) & (u <= U-TH) & (z >= 0) & (z < B) & ~((u > D0) & (u < D1)), lambda u, v, z: stones(u*14, z, True, 3, 5.))
-    s.put('T', LOW, lambda u, v, z: (u >= 0) & (u <= TH) & (v >= V0+TH) & (v <= V), lambda u, v, z: stones(u*14+40, v*12+9, True, 9, 5.)); s.put('T', LOW, lambda u, v, z: (v >= V-TH) & (v <= V) & (u >= 0) & (u <= U-TH) & ~((u > D0) & (u < D1)), lambda u, v, z: stones(u*14+40, v*12+9, True, 9, 5.)); s.put('L', D1, lambda u, v, z: (v >= V-TH) & (v <= V) & (z >= 0) & (z < LOW), lambda u, v, z: stones(v*12, z, False, 12, 5.))
+    s.put('L', 0, lambda u, v, z: (v >= V0+TH) & (v <= V) & (z >= 0) & (z < B) & on(v), lambda u, v, z: stones(v*12, z, False, 4, 5.)); s.put('R', V, lambda u, v, z: (u >= 0) & (u <= U-TH) & (z >= 0) & (z < B) & ~((u > D0) & (u < D1)), lambda u, v, z: stones(u*14, z, True, 3, 5.))
+    s.put('T', LOW, lambda u, v, z: (u >= 0) & (u <= TH) & (v >= V0+TH) & (v <= V) & on(v), lambda u, v, z: stones(u*14+40, v*12+9, True, 9, 5.)); s.put('T', LOW, lambda u, v, z: (v >= V-TH) & (v <= V) & (u >= 0) & (u <= U-TH) & ~((u > D0) & (u < D1)), lambda u, v, z: stones(u*14+40, v*12+9, True, 9, 5.)); s.put('L', D1, lambda u, v, z: (v >= V-TH) & (v <= V) & (z >= 0) & (z < LOW), lambda u, v, z: stones(v*12, z, False, 12, 5.))
+    if way: s.put('R', way[0], lambda u, v, z: (u >= 0) & (u <= TH) & (z >= 0) & (z < LOW), lambda u, v, z: stones(u*14, z, True, 12, 5.)); [s.post(TH/2, v0, 0, 15, 5) for v0 in (way[0]-.1, way[1]+.12)]
     s.lines(); return s.outline().trim()
 # ---------- furniture from split planks: thick boards with a torn grain, pegged
 def grain(f, lit=True): return lambda u, v, z: (lambda p, h: np.where(p % 5 < .9, C['wl0' if lit else 'ws0'], np.where(h == 0, C['wl2' if lit else 'ws1'], C['wl4' if lit else 'ws3'])))(f(u, v, z), hsh(np.floor(f(u, v, z)/5), np.floor((u+v)*5), 3) % 5)

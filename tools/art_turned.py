@@ -2,7 +2,7 @@
 Nothing is mirrored as a picture. The same walls, posts and roofs are put up again with the two ground axes swapped,
 on the real 14 and 12 pixel axes, and the light still comes from the right: a wall that turns to the left gets the shaded tones, one that turns to the right the lit ones."""
 import contextlib, numpy as np
-from sprite import *; from iso import *; import iso, art_home as AH, art_store as AS, art_shed as SH, art_yard as AY, art_lodge as LO, art_animals as AA, art_inside as AI
+from sprite import *; from iso import *; import iso, art_home as AH, art_store as AS, art_shed as SH, art_yard as AY, art_lodge as LO, art_animals as AA, art_inside as AI, art_side as AW
 M = lambda t: {C[a]: C[b] for a, b in (l.split('>') for l in t.split())}
 DARK = M('wl5>ws4 wl4>ws3 wl3>ws2 wl2>ws2 wl1>ws1 wl0>ws0 rl4>rl2 rl3>rl1 rl2>rl0 rl1>ws3 pa2>ta2 pa1>ta1 ta2>ta1 ta1>ta0 ta0>ws2 wh3>wh1 wh2>wh0 wh1>wh0 wh0>ws5 sl5>sl3 sl4>sl2 sl3>sl1 sl2>sl0 sl1>ss1 sl0>ss0')
 LIGHT = M('ws0>wl0 ws1>wl1 ws2>wl2 ws3>wl3 ws4>wl4 ws5>wl5 ta0>ta2 ta1>pa1 ta2>pa2 ss0>sl0 ss1>sl1 ss2>sl2 rl1>rl3 rl0>rl2 rl2>rl3 sl0>sl2 sl1>sl3 wh0>wh2 wh1>wh2')
@@ -21,8 +21,8 @@ def flips(f, at, stretch=False):
 class Turn(Iso):
     A = B = 1.                                                                    # how far the thing reaches along u and v before it is turned
     def __init__(s, w, h, ox, oy): b = int(oy-8*s.A+8*s.B)+12; super().__init__(int(14*s.B+12*s.A)+130, b+int(8*s.A)+60, 65, b); s.raw = False; s.done = []
-    def xy(s, u, v): return s.B-v, s.A-u                                          # and back: the same step again
-    def uv(s, u, v): return s.B-v, s.A-u
+    def xy(s, u, v): return s.B-v, s.A-u                                          # and uv: back again
+    def uv(s, u, v): return s.A-v, s.B-u
     def P(s, u, v, z=0):
         if not s.raw: u, v = s.B-v, s.A-u
         return super().P(u, v, z)
@@ -77,7 +77,7 @@ def whole(q):
 def turned(A, B, f):
     """draw f once more, turned. A, B: its length along u and along v"""
     kind = type('Turn', (Turn,), dict(A=A, B=B)); new = dict(Iso=kind, logs=lambda g: flips(g, 2), stones=lambda g: flips(g, 2), thatch=lambda g: flips(g, 2, True)); keep = []
-    for m in (AH, AS, SH, AY, LO, AA, AI):
+    for m in (AH, AS, SH, AY, LO, AA, AI, AW):
         for n, g in new.items():
             if n in m.__dict__: keep.append((m, n, m.__dict__[n])); setattr(m, n, g if n == 'Iso' else g(m.__dict__[n]))
     try: return f()

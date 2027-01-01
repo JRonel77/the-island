@@ -6,7 +6,7 @@ const cutter = () => S.bag.blade || S.bag.stone_axe || S.bag.copper_axe;
 function landDress(o) {
   if (o.r && !isTree(o)) clearGround(o); if (S.dug[o.id]) { [o.f, o.sh, o.w, o.tree] = o.was; o.cut = o.hide = true; return true; } if (!WHAT[o.k].land) return false;
   [o.f, o.sh, o.w, o.tree] = o.was; o.hide = !!o.under; o.cut = false; if (isRock(o)) { if (S.grub[o.id] && F['k_' + o.n]) o.f = F['k_' + o.n]; return true; }
-  if (S.got[o.id] !== undefined) { if (S.day - S.got[o.id] >= CLEAR.bush.back) delete S.got[o.id]; else { o.cut = true; o.f = F.c_bush; o.sh = null; } } return true;
+  if (S.got[o.id] !== undefined) { if (o.under) S.got[o.id] = S.day; if (S.day - S.got[o.id] >= CLEAR.bush.back) delete S.got[o.id]; else { o.cut = true; o.f = F.c_bush; o.sh = null; } } return true;
 }
 // dry wood within reach, in kilos, and burning it: small sticks first
 const dryWood = () => Object.entries(H.wood).reduce((a, [k, kg]) => a + (IT[k] ? Math.floor(count(k)) * kg : 0), 0);
@@ -41,7 +41,7 @@ function patchPlace(k, u, v) {
 }
 // everything in a patch that has to go: trees, stumps, rocks, bushes, and what can be picked up
 function patchThings(b) { const h = sizeOf(b) / 2, L = []; for (const Q of spots.values()) for (const o of Q) if (!S.dug[o.id] && Math.abs(o.u - b.u) < h + 1 && Math.abs(o.v - b.v) < h + 1 && Math.hypot(Math.max(0, Math.abs(o.u - b.u) - h), Math.max(0, Math.abs(o.v - b.v) - h)) < (o.r ? o.r + .12 : .21)) L.push(o); return L; }
-const patchPiles = b => S.drop.filter(q => within(b, q.u, q.v, .2) && !(q.ready > now())), GRASS = { meadow: 1, clover: 1, tall: 1, dry: 1, forest: 1, needle: 1, moss: 1, litter: 1, mud: 1, ash: 1, red: 1 };
+const patchPiles = b => S.drop.filter(q => !q.tow && within(b, q.u, q.v, .2) && !(q.ready > now())), GRASS = { meadow: 1, clover: 1, tall: 1, dry: 1, forest: 1, needle: 1, moss: 1, litter: 1, mud: 1, ash: 1, red: 1 };
 const loadsOf = q => Math.max(1, Math.ceil(q.n * IT[q.k].kg / cap() - 1e-6)), rowAt = (b, i) => b.v - sizeOf(b) / 2 + i + .5;
 function rowMin(b, i) { let n = 0; const w = sizeOf(b); for (let x = 0; x < w; x++) { const u = b.u - w / 2 + x + .5, v = rowAt(b, i); if (GRASS[KIND[ground(u, v)]] && !bareAt(u, v)) n++; } return n * CLEAR.turf; }
 // what one thing in a patch costs, in minutes, and why it cannot be done now
@@ -62,8 +62,8 @@ function unmark(b) { S.built.splice(S.built.indexOf(b), 1); if (b.rows) S.land.p
 function patchStrips(b, one) { const h = sizeOf(b) / 2, far = FY(b.u + h, b.v - h); return [{ ...one, f: F['cord' + 2 * h], y: far - 9, flat: one.y, soil: 1, inside: 1 }, ...[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => ({ ...one, f: F.peg, x: R(SX(b.u + x * h, b.v + y * h)), y: FY(b.u + x * h, b.v + y * h), z: hgt(b.u + x * h, b.v + y * h), inside: 1 }))]; }
 // the nearest free place just outside the cord, on a pile of the same kind if there is one
 function edgeSpot(b, k) {
-  const h = sizeOf(b) / 2, taken = (u, v) => S.built.some(q => q !== b && isPatch(q) && within(q, u, v, .3)), p = S.drop.filter(q => q.k === k && !q.wait && !(q.ready > now()) && !within(b, q.u, q.v, .2) && within(b, q.u, q.v, 1.6)).sort((x, y) => Math.hypot(x.u - P.u, x.v - P.v) - Math.hypot(y.u - P.u, y.v - P.v))[0]; if (p) return [p.u, p.v]; let best = null, bd = 1e9;
-  for (const out of [.6, 1.1, 1.6]) { for (let i = 0; i < 4; i++) for (let t = -h; t <= h; t += .5) { const [u, v] = [[t, h + out], [-h - out, t], [h + out, t], [t, -h - out]][i], x = b.u + u, y = b.v + v; if (test(x, y, hgt(x, y)) || solid(x, y, .3) || ground(x, y) === BAR || KIND[ground(x, y)] === 'pool' || taken(x, y) || S.drop.some(d => Math.hypot(d.u - x, d.v - y) < .65)) continue; const d = Math.hypot(x - P.u, y - P.v) + i * .8 + (dimAt(x, y) ? 6 : 0); if (d < bd && direct(x, y, x - Math.sign(u) * (Math.abs(u) > h ? out : 0), y - Math.sign(v) * (Math.abs(v) > h ? out : 0))) { bd = d; best = [x, y]; } } if (best) return best; } return [P.u, P.v];
+  const h = sizeOf(b) / 2, taken = (u, v) => S.built.some(q => q !== b && isPatch(q) && within(q, u, v, .3)), p = S.drop.filter(q => q.k === k && !q.tow && !q.wait && !(q.ready > now()) && !within(b, q.u, q.v, .2) && within(b, q.u, q.v, 1.6)).sort((x, y) => Math.hypot(x.u - P.u, x.v - P.v) - Math.hypot(y.u - P.u, y.v - P.v))[0]; if (p) return [p.u, p.v]; let best = null, bd = 1e9;
+  for (const out of [.6, 1.1, 1.6]) { for (let i = 0; i < 4; i++) for (let t = -h; t <= h; t += .5) { const [u, v] = [[t, h + out], [-h - out, t], [h + out, t], [t, -h - out]][i], x = b.u + u, y = b.v + v; if (test(x, y, hgt(x, y)) || solid(x, y, .3) || ground(x, y) === BAR || KIND[ground(x, y)] === 'pool' || builtOver(x, y) || taken(x, y) || S.drop.some(d => Math.hypot(d.u - x, d.v - y) < .65)) continue; const d = Math.hypot(x - P.u, y - P.v) + i * .8 + (dimAt(x, y) ? 6 : 0); if (d < bd && direct(x, y, x - Math.sign(u) * (Math.abs(u) > h ? out : 0), y - Math.sign(v) * (Math.abs(v) > h ? out : 0))) { bd = d; best = [x, y]; } } if (best) return best; } return [P.u, P.v];
 }
 function layEdge(b, k, n, age = 0) { const q = edgeSpot(b, k); lay(k, n, q[0], q[1], 0, age); }
 // go there, then do it. What you cannot reach is left for later

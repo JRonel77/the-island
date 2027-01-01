@@ -28,10 +28,12 @@ def hut_in(n=0):
     s.post(UC, .2, 0, RZ-3, 4, WOOD); s.post(.06, .2, 0, roof(.1)-2, 4, WOOD)
     for v in (.2, *(1.25+BAY*i for i in range(n+1)), V-.06): s.post(U-.16, v, 0, H+3, 4, WOOD)
     s.lines(); return s.outline().trim()
-def low(U, V, h, tex, door=None, side=True):
+def low(U, V, h, tex, door=None, side=True, way=None):
     """the near walls cut down so that you can see in"""
     s = Iso(150+int(12*V), 110+int(8*V), 36, 92)
-    if side: s.put('L', 0, lambda u, v, z: (v >= .12) & (v <= V) & (z >= 0) & (z < h), lambda u, v, z: tex(v*12, z, False)); s.put('T', h, lambda u, v, z: (u >= 0) & (u <= .14) & (v >= .12) & (v <= V), 'rl3')
+    on = lambda v: (v < way[0]) | (v > way[1]) if way else v > -9
+    if side: s.put('L', 0, lambda u, v, z: (v >= .12) & (v <= V) & (z >= 0) & (z < h) & on(v), lambda u, v, z: tex(v*12, z, False)); s.put('T', h, lambda u, v, z: (u >= 0) & (u <= .14) & (v >= .12) & (v <= V) & on(v), 'rl3')
+    if way: s.put('R', way[0], lambda u, v, z: (u >= 0) & (u <= .14) & (z >= 0) & (z < h), 'wl2')
     ok = (lambda u: (u < door[0]) | (u > door[1])) if door else (lambda u: u > -9)
     s.put('R', V, lambda u, v, z: (u >= 0) & (u <= U) & (z >= 0) & (z < h) & ok(u), lambda u, v, z: tex(u*14, z, True)); s.put('T', h, lambda u, v, z: (v >= V-.14) & (v <= V) & (u >= 0) & (u <= U) & ok(u), 'pa1' if door else 'rl3')
     if door: s.put('L', door[1], lambda u, v, z: (v >= V-.14) & (v <= V) & (z >= 0) & (z < h), 'ta0')
@@ -42,20 +44,26 @@ def hut_front(n=0):
     for u0 in (.06, .85, 1.85, U-.06): s.post(u0, V+.06, 0, 11, 4, WOOD)
     for i in range(n+1): s.post(.05, 1.25+BAY*i, 0, 9, 4, WOODL)
     s.lines(); return s.outline().trim()
-def shed_in(n=0):
+def shed_in(n=0, way=None):
+    """way: a side room opens in the right wall, which is then cut down"""
     U, V, E = 3., 2.3+BAY*n, 38.; s = Iso(170+int(21*n), 170+int(14*n), 40, 118); wl = lambda f, lit, sd: lambda u, v, z: logs(f(u, v), z, lit, sd)[0]
     s.put('T', .5, lambda u, v, z: (u >= 0) & (u <= U) & (v >= 0) & (v <= V), earth)
     s.put('R', .14, lambda u, v, z: (u >= 0) & (u <= U) & (z >= 0) & (z < E), wl(lambda u, v: u*14+20, True, 8)); s.put('T', E, lambda u, v, z: (u >= 0) & (u <= U) & (v >= 0) & (v <= .14), 'wl4')
-    s.put('L', U-.14, lambda u, v, z: (v >= .14) & (v <= V) & (z >= 0) & (z < E), wl(lambda u, v: v*12+60, False, 9)); s.put('T', E, lambda u, v, z: (u >= U-.14) & (u <= U) & (v >= 0) & (v <= V), 'wl4')
-    s.put('L', 0, lambda u, v, z: (v >= 0) & (v <= .14) & (z >= 0) & (z < E), 'ws2'); s.put('R', V, lambda u, v, z: (u >= U-.14) & (u <= U) & (z >= 0) & (z < E), 'wl2')
+    H = E if way is None else 7; on = lambda v: (v < way[0]) | (v > way[1]) if way else v > -9
+    s.put('L', U-.14, lambda u, v, z: (v >= .14) & (v <= V) & (z >= 0) & (z < H) & on(v), wl(lambda u, v: v*12+60, False, 9)); s.put('T', H, lambda u, v, z: (u >= U-.14) & (u <= U) & (v >= 0) & (v <= V) & on(v), 'wl4')
+    s.put('L', 0, lambda u, v, z: (v >= 0) & (v <= .14) & (z >= 0) & (z < E), 'ws2'); s.put('R', V, lambda u, v, z: (u >= U-.14) & (u <= U) & (z >= 0) & (z < H), 'wl2')
+    if way: s.put('R', way[0], lambda u, v, z: (u >= U-.14) & (u <= U) & (z >= 0) & (z < H), 'wl2'); s.post(U-.07, way[0]-.06, 0, 14, 5); way[1] > V-.1 or s.post(U-.07, way[1]+.08, 0, 14, 5)
     s.post(U/2, .2, 0, E+2, 5); s.post(.06, .2, 0, E+2, 5)
-    for v in (.2, *(1.15+BAY*i for i in range(n+1)), V-.05): s.post(U-.18, v, 0, E+3, 5)
-    s.lines(); return s.outline().trim()
-def shed_front(n=0):
-    U, V = 3., 2.3+BAY*n; s = low(U, V, 7, lambda p, z, lit: logs(p+7, z, lit, 5)[0], (-1, 9))
+    for v in (.2, *(1.15+BAY*i for i in range(n+1)), V-.05):
+        if way is None or v < .3 or not way[0]-.2 < v < way[1]+.2: s.post(U-.18, v, 0, E+3 if way is None or v < .3 else 14, 5)
+    s.lines(); return (AH.passage(s, .5, lambda u, v: (u > U-.1) & (v > way[0]) & (v < way[1])) if way else s.outline()).trim()
+def shed_front(n=0, way=None):
+    U, V = 3., 2.3+BAY*n; s = low(U, V, 7, lambda p, z, lit: logs(p+7, z, lit, 5)[0], (-1, 9), way=way)
     s.box(.1, V-.02, U-.1, V+.12, 0, 3.4, lambda u, v, z: np.where(np.floor(u*14) % 11 == 3, C['wl2'], C['wl4']), lambda u, v, z: np.where(z < 1.4, C['wl0'], C['wl2']), 'ws2')
     for u0 in (.07, U-.07): s.post(u0, V+.08, 0, 14, 5)
-    for i in range(n+1): s.post(.03, 1.15+BAY*i, 0, 10, 5, WOODL)
+    for i in range(n+1):
+        if not way or not way[0]-.2 < 1.15+BAY*i < way[1]+.2: s.post(.03, 1.15+BAY*i, 0, 10, 5, WOODL)
+    if way: [s.post(.03, v0, 0, 14, 5) for v0 in (way[0]-.0, way[1]+.08) if v0 < V-.05]
     s.lines(); return s.outline().trim()
 # ---------- furniture. T turns a piece: what faced you on the left then faces you on the right, so the light stays right
 class T:
@@ -154,9 +162,10 @@ I = dict(
  vase=['.v..v...v.', '..V.V.vV..', '.vVnVnV...', '...nnnv...', '...oooo...', '..oPkkr...', '...Prr....', '..oPPrr...', '..PPrrr...', '...ssss...'])
 def icons():
     P = AH.icons(I, dict(LO.G, v='gr5', V='gr3', r='rp1', p='ta2')); return P
-def plus(o):
-    """a building's picture with a cross: more of the same"""
-    s = Spr(max(o.w, 12)+3, max(o.h, 12)+3, 0, 0); s.a[:o.h, :o.w] = o.a; x, y = s.w-9, s.h-9
+def plus(o, up=False):
+    """a building's picture with a cross: more of the same. up: the cross in the upper left corner, where a low roof leaves room"""
+    if up: s = Spr(o.w+4, o.h+5, 0, 0); s.a[5:, 4:] = o.a; x = y = 0
+    else: s = Spr(max(o.w, 12)+3, max(o.h, 12)+3, 0, 0); s.a[:o.h, :o.w] = o.a; x, y = s.w-9, s.h-9
     s.fill((s.X >= x) & (s.X < x+9) & (s.Y >= y+2) & (s.Y < y+7), 'ln1'); s.fill((s.X >= x+2) & (s.X < x+7) & (s.Y >= y) & (s.Y < y+9), 'ln1'); s.fill((s.X >= x+1) & (s.X < x+8) & (s.Y >= y+3) & (s.Y < y+6), 'gr5'); s.fill((s.X >= x+3) & (s.X < x+6) & (s.Y >= y+1) & (s.Y < y+8), 'gr5'); s = s.trim(); s.ox = s.oy = 0; return s
 def everything(SP):
     P = {}

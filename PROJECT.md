@@ -1,6 +1,6 @@
 # The island game, and its prototype Pear Tree Farm
 
-**Where things stand, 31 December 2026.** The real game is a farming and crafting game on an island, in the spirit of Harvest Moon, built on real science and logic. Built so far: **you can walk the whole island, gather, chop, make tools, light a fire, cook, build a hut and sleep in it, keep food, make salt and pots, dig a field, grow barley, peas, radish and onions, bake bread, make charcoal, melt copper, and build a log cabin you can walk into, with a fireplace, bed, table and chest, catch wild ducks and goats, and keep them for eggs, milk and dung**. You can furnish your rooms, make buildings longer, move, turn and remove them, and build from everything in the range of a storage hut without carrying it. Four bars show food, water, rest and warmth. The land is flat and only Fire Mountain rises from it. You walk at one speed on all ground, and trees and buildings in front of you turn see-through. Section 16 of `ISLAND.md` lists all you can do.
+**Where things stand, 31 December 2026.** The real game is a farming and crafting game on an island, in the spirit of Harvest Moon, built on real science and logic. Built so far: **you can walk the whole island, gather, chop, make tools, light a fire, cook, build a hut and sleep in it, keep food, make salt and pots, dig a field, grow barley, peas, radish and onions, bake bread, make charcoal, melt copper, and build a log cabin you can walk into, with a fireplace, bed, table and chest, catch wild ducks and goats, and keep them for eggs, milk and dung**. You can furnish your rooms, make buildings longer, add side rooms, move, turn and remove them, and build from everything in the range of a storage hut without carrying it. Four bars show food, water, rest and warmth. The land is flat and only Fire Mountain rises from it. You walk at one speed on all ground, and trees and buildings in front of you turn see-through. Section 16 of `ISLAND.md` lists all you can do.
 
 **Play:** open `island/index.html` in a browser. It is one file and needs nothing else. Arrow keys, WASD or a click to walk, M for the map, H for help. E, Space or a click picks things up and chops. B opens the bag, C the page for making things, V shows how you feel, Z sleeps. When you build, E or a click sets it down and Esc cancels.
 
@@ -18,12 +18,16 @@ Pear Tree Farm, the prototype below, is now **the style guide only**: it shows h
 | `island/src/home.js` | Bars, warmth, fire, sleep, buildings and their lists |
 | `island/src/cabin.js` | The cabin in the game: its parts, walls and hearth. Also mound, kiln and copper furnace |
 | `island/src/inside.js` | Rooms you walk into, furniture you place, turn and move, heaps in the storage hut, home score, and longer buildings |
+| `island/src/side.js` | Side rooms of cabin and storage hut: where they fit, the opening, their walls and floor |
+| `island/src/guide.js` | The first goals with their marker, the six quick slots, the buttons with their keys, and dragging a log |
 | `island/src/title.js` | The title page, the four saves, and saves as files |
 | `tools/art_title.py` | The lettering of the title |
 | `send/The Island.html` | The same game, ready to give to someone. One file, no installing. Made anew with every build |
 | `send/The Island with my save.html`, `tools/with_save.py` | The same with your progress inside, day 41 on 2026-12-31. Not made anew by itself |
 | `send/The Island for Windows.zip` | The game as a Windows program, to give to someone. Not made anew by itself: run `tools/pack_windows.py` after a change |
 | `send/The Island for Mac (Apple silicon).zip`, `tools/pack_mac.py` | The same as a Mac app for M1 and newer, macOS 13 or newer. Not made anew by itself |
+| https://github.com/JRonel77/the-island | The public copy, put up on 2026-12-31. Play page: https://jronel77.github.io/the-island/ . Downloads are under Releases. Does not follow changes here by itself |
+| `tools/build_page.py`, `page/pictures/` | The guide for friends (https://jronel77.github.io/the-island/guide/) and the GitHub front page, both from one text. Add each new version to UPDATES and change NEXT there |
 | `desktop/`, `tools/pack_windows.py`, `tools/art_appicon.py` | The program's window, the packing (needs the unpacked Electron 45.8.3 win32-x64 folder and an empty work folder) and its icon |
 | `island/src/reach.js` | The range of the storage hut, and moving, turning and removing buildings |
 | `island/src/forest.js` | How trees come back, the shovel, and clearing land |
@@ -45,6 +49,7 @@ Pear Tree Farm, the prototype below, is now **the style guide only**: it shows h
 | `tools/island_regrow.py` | The mathematics of regrowth. Running it simulates cutting one side, the other, and the whole island |
 | `tools/art_regrow.py` | Stumps, shoots, seedlings, young trees, shovel, mixed logs |
 | `tools/art_inside.py` | The rooms of hut, storage hut and longer cabins, all furniture in two directions, and the frames of the extensions |
+| `tools/art_side.py` | The side rooms from outside, from inside and half built, on both sides |
 | `tools/art_turned.py` | Every building with a front, turned a quarter: the same drawing code with the two ground directions swapped and the light kept on the right |
 | `tools/art_shed.py` | The storage hut: eight looks, one for each mix of what lies in it, and its frame. Also mud bricks set out to dry |
 | `tools/art_heaps.py` | Every material lying on the ground, a few of it and a lot of it |
@@ -61,12 +66,15 @@ Pear Tree Farm, the prototype below, is now **the style guide only**: it shows h
 | `tools/island_world.py` | Decides what stands where, and keeps trees out of the way of paths and landmarks |
 | `tools/build_island.py`, `parse.js` | Packs the walkable island; stops first if the game script is broken |
 | `tools/home_test.js` | 14 checks on bars, fire, sleep and buildings: `await HOMETEST()` |
-| `tools/food_test.js` | 20 checks on freshness, rain, water, drying, storing and loads: `await FOODTEST()` |
+| `tools/food_test.js` | 24 checks on freshness, rain, water, drying, storing, loads, and how long food, drink and sleep last: `await FOODTEST()` |
 | `tools/field_test.js` | 13 checks on beds, crops, soil, compost, bread and how wide buildings are painted: `await FIELDTEST()` |
 | `tools/cabin_test.js` | 14 checks on charcoal, copper, planks, and the cabin: its parts, walls, door, warmth, bed, chest and saving: `await CABINTEST()` |
 | `tools/forest_test.js` | 9 checks on felling, regrowth and digging out stumps: `await FORESTTEST()` |
-| `tools/land_test.js` | 8 checks on rocks, bushes and marked plots: `await LANDTEST()` |
+| `tools/land_test.js` | 11 checks on rocks, bushes, marked plots, and nothing growing or landing inside buildings: `await LANDTEST()` |
 | `tools/room_test.js` | 17 checks on rooms, furniture, beds, heaps, extensions and old saves: `await ROOMTEST()` |
+| `tools/side_test.js` | 14 checks on side rooms: `await SIDETEST()` |
+| `tools/guide_test.js` | 9 checks on dragging, quick slots, page Now and the goals: `await GUIDETEST()`. `await GUIDEBOT()` plays a new game doing only what the note says |
+| `tools/art_tow.py` | Logs, poles and beams on a cord, in four directions |
 | `tools/title_test.js` | 11 checks on the title page and the four saves: `await TITLETEST()`. It puts your saves back afterwards |
 | `tools/window_test.js` | draws every window in many states and finds words that run into each other; also the bowl furnace with the storage range: `await WINDOWTEST()`, at a normal and at a phone size |
 | `tools/reach_test.js` | 22 checks on the range, moving, turning, removing, turned rooms and touch: `await REACHTEST()` |

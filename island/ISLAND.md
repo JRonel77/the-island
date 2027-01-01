@@ -276,8 +276,8 @@ Land on the beach with nothing but a sack of seed (barley, peas and radish). Pic
 
 - **Make:** 1 stone knife, 1 stone axe, 1 campfire, 1 fish spear, 1 digging stick, 2 baskets, 1 hut, 1 reed mat.
 - **Raw materials, everything included:** 9 reeds, 4 driftwood, 24 nettle stalks, 21 sticks, 8 cobbles, 6 willow rods.
-- **Trips at 20 kg each:** Shell Beach 3, Reed Marsh 3.
-- **Effort:** about 1.1 days of project work (1 in total so far).
+- **Trips at 35 kg each:** Shell Beach 2, Reed Marsh 2.
+- **Effort:** about 1.0 days of project work (1 in total so far).
 - **What it opens:** A sharp edge. With a knife you can cut willow, reeds and vines, and with an axe you can take trees.
 
 ### Stage 2: Stone and cord
@@ -286,8 +286,8 @@ Learn fibre. Vines from the river woods become rope, and the first young pines a
 
 - **Make:** 1 stone hoe, 2 ropes, 3 pine torches, 1 wooden bowl, 1 fish trap, 2 drying racks, 1 raised storehouse, 1 drag frame, 1 duck trap, 1 duck pen.
 - **Raw materials, everything included:** 12 pine logs, 46 bamboo, 12 reeds, 40 nettle stalks, 15 vines, 2 mixed logs, 16 sticks, 1 oak log, 10 willow rods, 1 cobble, 1 sea shell, 3 pine resin.
-- **Trips at 20 kg each:** Shell Beach 7, Bamboo Grove 5, Reed Marsh 3, Vine Wood 2, Oak Wood 2.
-- **Effort:** about 3.3 days of project work (4 in total so far).
+- **Trips at 35 kg each:** Shell Beach 4, Bamboo Grove 3, Reed Marsh 2, Vine Wood 1, Oak Wood 1.
+- **Effort:** about 3.0 days of project work (4 in total so far).
 - **What it opens:** The axe brings in wood to dry for charcoal, and the wooden bowl can wash sand for heavy grains later on.
 
 ### Stage 3: Fire and clay
@@ -296,8 +296,8 @@ Learn fire. Wood must dry for 6 days before it makes good charcoal, so stack it 
 
 - **Make:** 6 clay pots, 1 charcoal mound, 1 kiln, 20 fired bricks, 14 quicklime, 4 crucibles, 1 bamboo bellows, 1 ladder, 1 salt pan, 1 hand quern, 1 clay bread oven, 1 compost heap, 1 goat pen.
 - **Raw materials, everything included:** 63 clay, 17 oak logs, 57 cobbles, 8 pine logs, 13 reeds, 5 limestone, 5 sand, 24 sticks, 12 vines, 2 mixed logs, 9 bamboo, 12 nettle stalks, 3 willow rods, 2 pine resin.
-- **Trips at 20 kg each:** Clay Bank 16, Shell Beach 11, Oak Wood 10, Reed Marsh 4, Reef Rocks 2, Vine Wood 2, Bamboo Grove 1.
-- **Effort:** about 5.8 days of project work (10 in total so far).
+- **Trips at 35 kg each:** Clay Bank 9, Shell Beach 7, Oak Wood 6, Reed Marsh 2, Reef Rocks 1, Bamboo Grove 1, Vine Wood 1.
+- **Effort:** about 5.2 days of project work (9 in total so far).
 - **What it opens:** Charcoal and bamboo bellows. An open fire is too cool for metal. Charcoal with blown air reaches 1,200 °C, and copper melts at 1,085 °C.
 
 ### Stage 4: Copper
@@ -306,8 +306,8 @@ Three baskets of green ore make the first copper: an axe, a wedge and a chisel. 
 
 - **Make:** 1 bowl furnace, 1 copper axe, 1 copper wedge, 1 copper chisel, 1 boardwalk, 1 dock, 1 cabin: stone base, 1 cabin: log walls, 1 cabin: roof, 1 cabin: fireplace and chimney, 1 plank bed with rope, 1 plank chest, 1 plank table and bench.
 - **Raw materials, everything included:** 129 pine logs, 11 thick chestnut logs, 125 cobbles, 45 reeds, 37 clay, 14 oak logs, 36 vines, 12 bamboo, 3 green ore, 24 pine resin, 4 nettle stalks, 4 sticks.
-- **Trips at 20 kg each:** Shell Beach 78, Oak Wood 29, Reed Marsh 12, Clay Bank 10, Vine Wood 4, Bamboo Grove 2, Green Stone Mine 1.
-- **Effort:** about 15.9 days of project work (26 in total so far).
+- **Trips at 35 kg each:** Shell Beach 45, Oak Wood 17, Reed Marsh 7, Clay Bank 6, Vine Wood 3, Green Stone Mine 1, Bamboo Grove 1.
+- **Effort:** about 14.3 days of project work (23 in total so far).
 - **What it opens:** Thick trunks. The bridge needs logs that a stone axe cannot fell in reasonable time.
 
 ### Stage 5: Bronze and the bridge
@@ -316,8 +316,8 @@ Cross the river. Tin Creek is 28 minutes away instead of 93. Nine parts copper w
 
 - **Make:** 1 bridge, 1 bronze axe, 1 bronze pick, 1 bronze saw, 1 bronze sickle, 1 bronze spade, 1 handcart, 2 barrels, 1 set of mine props, 1 mine pump, 2 oil lamps.
 - **Raw materials, everything included:** 51 oak logs, 6 thick chestnut logs, 16 pine logs, 15 cedar logs, 46 cobbles, 26 vines, 20 bamboo, 8 green ore, 2 beech logs, 19 sticks, 16 fish, 2 clay, 8 nettle stalks, 18 pine resin, 2 tin stone.
-- **Trips at 25 kg each:** Oak Wood 30, Shell Beach 11, Cedar Slopes 6, Vine Wood 3, Green Stone Mine 2, Bamboo Grove 2, Clay Bank 1, Tin Creek 1, Beech Heights 1.
-- **Effort:** about 10.6 days of project work (37 in total so far).
+- **Trips at 50 kg each:** Oak Wood 15, Shell Beach 6, Cedar Slopes 3, Vine Wood 2, Green Stone Mine 1, Clay Bank 1, Tin Creek 1, Beech Heights 1, Bamboo Grove 1.
+- **Effort:** about 9.1 days of project work (33 in total so far).
 - **What it opens:** A bronze pick, props and a pump open the deep mine. A cart carries five times as much.
 
 ### Stage 6: Iron
@@ -327,7 +327,7 @@ Feed a tall furnace with iron sand or black ore. The iron never melts. It gather
 - **Make:** 1 big bellows, 1 tall furnace, 1 forge, 1 iron axe, 1 iron pick, 1 iron saw, 1 plough, 2 bags of iron nails.
 - **Raw materials, everything included:** 130 oak logs, 68 clay, 6 cedar logs, 12 iron sand, 6 sand, 6 reeds, 12 cobbles, 3 limestone, 6 vines, 9 sticks, 8 mulberry bark, 8 river water, 12 pine resin.
 - **Trips at 100 kg each:** Oak Wood 13, Clay Bank 4, Cedar Slopes 1, Shell Beach 1, Mulberry Scrub 1, Vine Wood 1, Reed Marsh 1, Reef Rocks 1, Black Sand Beach 1.
-- **Effort:** about 7.9 days of project work (45 in total so far).
+- **Effort:** about 7.9 days of project work (40 in total so far).
 - **What it opens:** Iron teeth and nails for big water-tight timber work, and a plough for heavy soil.
 
 ### Stage 7: Water power and glass
@@ -337,22 +337,22 @@ Let the river do the work. A wheel grinds grain and saws planks, white sand beco
 - **Make:** 1 water wheel, 1 mill, 1 glass furnace, 1 glasshouse, 1 sailing boat.
 - **Raw materials, everything included:** 273 oak logs, 82 cedar logs, 14 thick chestnut logs, 81 clay, 34 saltwort, 30 white clay, 2 lava millstones, 20 iron sand, 17 sand, 48 mulberry bark, 24 vines, 9 limestone, 8 reeds, 7 white sand, 132 pine resin, 24 river water, 8 sticks, 3 cobbles.
 - **Trips at 100 kg each:** Oak Wood 33, Cedar Slopes 9, Clay Bank 5, Shell Beach 2, Glass Rock 2, White Clay Ground 2, Salt Flats 2, Black Sand Beach 1, Reed Marsh 1, Reef Rocks 1, White Sand Beach 1, Mulberry Scrub 1, Vine Wood 1.
-- **Effort:** about 26.1 days of project work (71 in total so far).
+- **Effort:** about 26.1 days of project work (67 in total so far).
 - **What it opens:** The island is yours. From here the goal is balance: the forest, soil and animals must keep up with you.
 
 ### How long it takes
 
 | Stage | Name | Gathering | Making | Walking | Carried | Project days | Total so far | Oak logs |
 |--:|---|--:|--:|--:|--:|--:|--:|--:|
-| 1 | Hands | 2 h | 6 h | 3 h | 152 kg | 1.1 | 1 | 0 |
-| 2 | Stone and cord | 8 h | 17 h | 8 h | 402 kg | 3.3 | 4 | 1 |
-| 3 | Fire and clay | 14 h | 30 h | 14 h | 893 kg | 5.8 | 10 | 17 |
-| 4 | Copper | 39 h | 81 h | 39 h | 2,650 kg | 15.9 | 26 | 14 |
-| 5 | Bronze and the bridge | 27 h | 44 h | 35 h | 1,354 kg | 10.6 | 37 | 50 |
-| 6 | Iron | 18 h | 49 h | 12 h | 1,881 kg | 7.9 | 45 | 129 |
-| 7 | Water power and glass | 51 h | 161 h | 48 h | 5,412 kg | 26.1 | 71 | 273 |
+| 1 | Hands | 2 h | 6 h | 2 h | 152 kg | 1.0 | 1 | 0 |
+| 2 | Stone and cord | 8 h | 17 h | 5 h | 402 kg | 3.0 | 4 | 1 |
+| 3 | Fire and clay | 14 h | 30 h | 8 h | 893 kg | 5.2 | 9 | 17 |
+| 4 | Copper | 39 h | 81 h | 24 h | 2,650 kg | 14.3 | 23 | 14 |
+| 5 | Bronze and the bridge | 27 h | 44 h | 20 h | 1,354 kg | 9.1 | 33 | 50 |
+| 6 | Iron | 18 h | 49 h | 12 h | 1,881 kg | 7.9 | 40 | 129 |
+| 7 | Water power and glass | 51 h | 161 h | 48 h | 5,412 kg | 26.1 | 67 | 273 |
 
-This counts 10 hours of project work in an 18-hour day and leaves 8 for the farm, animals and food. Better axes are counted from the stage after you make them. Waiting is not counted: wood that dries, bricks that bake, fish and vines that come back. You can farm meanwhile, but it will add days. 71 days is about 2.5 seasons. With the prototype's clock that is about 7 hours of real play. Someone new, who explores and makes mistakes, may need twice that: about one game year.
+This counts 10 hours of project work in an 18-hour day and leaves 8 for the farm, animals and food. Better axes are counted from the stage after you make them. Waiting is not counted: wood that dries, bricks that bake, fish and vines that come back. You can farm meanwhile, but it will add days. 67 days is about 2.4 seasons. With the prototype's clock that is about 6 hours of real play. Someone new, who explores and makes mistakes, may need twice that: about one game year.
 
 ## 9. The rules of the world
 
@@ -374,7 +374,7 @@ These are the rules the game should follow everywhere, so that a player can reas
 
 **Nothing comes from nothing.** What you make never weighs more than what went in. Burnt limestone loses 44% of its weight as gas, so 25 kg becomes 14 kg of quicklime.
 
-**Weight.** You carry 10 kg in your hands, 20 kg in a basket, 25 kg once you have better baskets and paths, and 100 kg in a handcart. A cart needs a path and slopes under 15%. Logs float, so send them down the river when you can.
+**Weight.** You carry 20 kg in your hands, 35 kg in a basket, 50 kg with a shoulder pole, 80 kg on a drag frame and 100 kg in a handcart. One log, pole or beam can be dragged on a cord on top of that. The things keep their real weights. A cart needs a path and slopes under 15%. Logs float, so send them down the river when you can.
 
 **Walking.** The times count 1.25 tiles a minute on flat ground, straight from tile to tile. The game walks 1.4, because a real path bends around trees and rocks and comes out longer. Walked in the game, 27 places take 1,519 minutes together against 1,554 here. 19 of them are within 10%. The worst is Bamboo Grove, 12 minutes instead of 16: short walks over open, flat ground hardly bend at all. On screen you always walk at the same speed. Slopes, thick forest and marsh cost more minutes on the clock instead, and a worn path costs 20% fewer. Walking a route often makes a path.
 
@@ -522,7 +522,7 @@ Wild boar live in the oak woods. They dig up fields at night, most of all in aut
 
 **Checked by the computer**
 
-- Starting with bare hands, all 162 things in the lists can be made. There is no dead end.
+- Starting with bare hands, all 164 things in the lists can be made. There is no dead end.
 - That is still true without anything that exists only in autumn, so nobody waits months for one item.
 - Taking away a key material does leave gaps, so the check really catches mistakes.
 - Nothing weighs more than what went into it.
@@ -548,10 +548,13 @@ Wild boar live in the oak woods. They dig up fields at night, most of all in aut
 - **Parts:** nettle cord, stone axe head, rope, clay pot, bamboo bottle, dry log, salt, charcoal, mud brick, crucible, copper bar, ladder, split plank.
 - **Tools:** stone knife, stone axe, basket, fish spear, straw cape, digging stick, wooden shovel, shoulder pole, drag frame, stone hoe, hand quern, bamboo bellows, copper axe, copper wedge, copper chisel.
 - **Home:** campfire, hut, drying rack, salt pan, storage hut, raised storehouse, clay bread oven, charcoal mound, kiln, bowl furnace, cabin: stone base, cabin: log walls, cabin: roof, cabin: fireplace and chimney, hut extension, storage hut extension, storehouse extension, cabin extension.
-- **Room:** reed mat, raised bamboo bed, plank bed with rope, plank table and bench, plank chest, log stool, reed rug, bamboo shelf, reed screen, pot of twigs.
+- **Room:** reed mat, raised bamboo bed, plank bed with rope, plank table and bench, plank chest, storage side room, cabin side room, log stool, reed rug, bamboo shelf, reed screen, pot of twigs.
 - **Food:** roast clams, roast fish, clean water, dried fish, smoked fish, fish trap, flour, roast chestnut, bread, roast egg.
 - **Field:** house plot, small plot, garden bed, compost, compost heap, duck trap, duck pen, goat pen.
 - **Four bars:** food, water, rest and warmth. A full food bar is 3,600 kcal and a full water bar is 4 litres, which is one hard day of work. The table below shows how fast they fall.
+- **What keeps you full.** After a meal the food bar falls slower for a while. Protein and fibre do that, so a roast fish holds hunger off for about 6 hours and an onion for about 1. Your stomach works through 20 g of the two in an hour and holds 160 g, which is 8 hours. With 80 g or more in it the bar falls a third slower, with less the effect fades. The pale line on a bar shows how much is left. A stew keeps you as full as what went into it. Simplified: a real body covers the difference from its reserves, and the game does not count those.
+- **What holds thirst off.** Plain water quenches and runs through you. Potassium and sodium keep water in the body, so after goat milk or stew the water bar falls slower for about 4 hours, after a radish for 3 and an onion for 2. The effect is a third at most and 6 hours at most. Salty clams and dry, salted fish give nothing.
+- **What keeps you rested.** Each hour of sleep makes you tire slower later: 20 minutes of it on the ground, 40 on a reed mat, 65 in a bamboo bed, 90 in a plank bed, and 3 more for each point of the home score. The effect is a third at most and 14 hours at most. If you sleep while warmth, food or water is under 30, it gives nothing.
 - **Low bars cost time.** Below 30 each one makes work take 20% longer, below 10 it is 50%, and never more than double. Your feet are never slowed. At 0 you faint: five hours are gone, you wake at home, and what you carried lies where you fell. Tools stay with you.
 - **Warmth** follows what the air feels like: the day's mean, 4 °C warmer at 15:00 and 4 °C colder at 3:00, plus fire, hut and clothes. You are comfortable in 18 °C asleep, 12 °C at light work and 2 °C at heavy work, because work makes heat.
 - **Fire** burns 1.33 kg of dry wood an hour. A stick lasts 45 minutes, a piece of driftwood 7.5 hours. Freshly cut logs are wet and do not burn. Cooking takes its sticks from the fire.
@@ -567,8 +570,8 @@ Wild boar live in the oak woods. They dig up fields at night, most of all in aut
 - **Stew** takes any food. The bowls together hold exactly what went into the pot, so cooking adds nothing for free. It does give water and warmth, and it saves you carrying.
 - **Rain** falls on 7, 7, 8 and 10 days of spring, summer, autumn and winter, dealt out like cards, so every season gets its share. It puts out open fires and makes you wet, and wet feels 6 °C colder. A straw cape or a roof keeps you dry.
 - **Edges.** A stone axe is blunt after 5 trees. Then chopping takes half as long again until you grind it on a cobble for 10 minutes.
-- **Loads.** Hands 10 kg, a basket 20 kg, a shoulder pole 30 kg, a drag frame 60 kg.
-- **The fish trap** stands in the river near its mouth. Four fish a night swim in, and it holds eight. A full day's work takes about five fish, so set two traps, or eat other things as well.
+- **Loads.** Hands 20 kg, a basket 35 kg, a shoulder pole 50 kg, a drag frame 80 kg. One log can be dragged on top of that.
+- **The fish trap** stands in the river near its mouth. Four fish a night swim in, and it holds eight. A full day's work takes about four fish, so set two traps, or eat other things as well.
 - **Your sack.** You landed with seed for four beds each of radish, peas and barley. Every harvest gives seed for two more beds. Onions start from the wild ones behind Shell Beach: each one you dig gives seed for one bed.
 - **Beds.** With a stone hoe you dig beds of one tile, about 10 square metres, in an hour each. They need real soil, three tiles away from the sea and off the paths. Beds that touch grow into one field.
 - **Growing** follows chapter 11 exactly. The bed says in how many days its crop will be ripe, and it will not let you sow what the weather would kill.
@@ -603,6 +606,7 @@ Wild boar live in the oak woods. They dig up fields at night, most of all in aut
 - **The storage hut inside.** Each material lies in its own heap. Press E on a heap to take some or to put it somewhere else.
 - **Longer buildings.** Hut, storage hut, raised storehouse and cabin can each grow by two bays. Press E on the building and choose "Make it longer". A bay adds 1.7 paces, or 2 to the cabin. You choose the back or the front, but the cabin has its chimney behind it and grows only at the door. You can go on using the building while you work.
 - **Why a bay costs less** than the first ones: the end wall moves out and is used again, so a bay needs only posts or side logs, rafters and thatch.
+- **Side rooms.** Storage hut and cabin can each get a low room on the left and on the right, under a roof of its own that starts below the big one. Press E on the building and choose "Add a side room". An opening in the long wall leads into it, and you furnish it like any other room. The storage hut holds 320 kg more with each one, and its range stays the same. It needs level, free ground on that side. It moves, turns and comes down together with the building.
 - **More room:** a bay adds 450 kg to the storage hut and 220 kg to the raised storehouse, which stands on two more posts for it.
 - **The range of a storage hut** is 14 paces around it, and 3 more for each bay. While you stand in it, everything that lies or is stored in it counts as if you had it with you: for building, making things, cooking, feeding fires and eating. That goes for piles, storage huts, storehouses, chests and shelves, and for fires and other places to work. Nothing has to go through your bag. A sign at the top right says "In range". Click it, or use the hut's own list, to see the edge as a dashed line. While you choose a place for something, you see it anyway.
 - **One press brings it in.** The hut fetches all piles that lie in its range, not only those beside it. Far piles take longer.
@@ -613,7 +617,7 @@ Wild boar live in the oak woods. They dig up fields at night, most of all in aut
 - **What cannot be moved:** garden beds, because they are earth, and the fireplace without its cabin. Both can be removed.
 - **Weight** counts for materials. Tools always stay with you and weigh nothing in the bag. What you cannot carry you put down, and it stays there.
 - **Coming back.** Plants, stones and shells return after the days in Appendix A. Trees follow the rules in chapter 5: shoots, seed, or never. You cannot plant trees yet.
-- **Clearing land.** Every tree can be felled. A wooden shovel, carved from one oak log in 90 minutes, digs out stumps, bushes and rocks. To clear a whole plot, mark it with pegs and cord (C, Field), and press E on the cord. Chapter 5 has the numbers. Nothing returns there.
+- **Clearing land.** Every tree can be felled. A wooden shovel, carved from one oak log in 90 minutes, digs out stumps, bushes and rocks. To clear a whole plot, mark it with pegs and cord (C, Home or Field), and press E on the cord. Chapter 5 has the numbers. Nothing returns there. Nothing grows back under a building either, and logs never land in one. When the building is gone, sticks, stones and plants need their usual days to return.
 
 **How fast the bars fall and what fills them** (points of 100)
 
@@ -625,19 +629,19 @@ Wild boar live in the oak woods. They dig up fields at night, most of all in aut
 | Heavy work | -10 | -9 | -6 |
 
 
-| Eat or drink | Food | Water |
-|---|--:|--:|
-| Raw river water | -2 | 50 |
-| Roast fish | +18 | +6 |
-| Roast clams | +9 | +12 |
-| Roast chestnut | +34 | +4 |
-| Dried fish | +17 | -4 |
-| Smoked fish | +17 | -2 |
-| Radish | +4 | +23 |
-| Onion | +11 | +20 |
-| Bread | +48 | +8 |
-| Roast egg | +2 | +1 |
-| Goat milk | +19 | +22 |
+| Eat or drink | Food | Water | Keeps you full | Holds thirst off |
+|---|--:|--:|--:|--:|
+| Raw river water | -2 | 50 | - | - |
+| Roast fish | +18 | +6 | 6 h | 1 h |
+| Roast clams | +9 | +12 | 3 h | - |
+| Roast chestnut | +34 | +4 | 2 h | 1 h |
+| Dried fish | +17 | -4 | 6 h | - |
+| Smoked fish | +17 | -2 | 6 h | - |
+| Radish | +4 | +23 | 1 h | 3 h |
+| Onion | +11 | +20 | 1 h | 2 h |
+| Bread | +48 | +8 | 5 h | 27 min |
+| Roast egg | +2 | +1 | 21 min | - |
+| Goat milk | +19 | +22 | 2 h | 4 h |
 
 
 **Order I suggest building in**
@@ -648,7 +652,7 @@ Wild boar live in the oak woods. They dig up fields at night, most of all in aut
 4. **Built.** Field and kitchen: beds, seeds, water, soil, compost, flour and bread.
 5. **Built.** Charcoal, first mine level, copper tools and the log cabin with split-plank bed, table and chest.
 6. **Built.** Ducks and goats: trap, pens, eggs, milk and dung.
-7. **Built.** Rooms you walk into and furnish, and longer buildings.
+7. **Built.** Rooms you walk into and furnish, longer buildings, and side rooms.
 8. **Built.** The range of the storage hut, and moving, turning and removing buildings.
 9. Boats, the bridge and the west.
 10. Iron, animals from the trading boat, water power and glass.
@@ -846,6 +850,8 @@ A part number means a thing lasts: 0.1 crucible means one crucible is good for t
 | Storage hut extension | 1 | 5 mixed logs, 4 bamboo, 6 reeds, 4 nettle cords | by hand | - | 130 min | storage hut, stone axe |
 | Storehouse extension | 1 | 8 pine logs, 12 bamboo, 7 reeds, 2 ropes | by hand | - | 210 min | raised storehouse, stone axe |
 | Cabin extension | 1 | 16 cobbles, 6 clay, 24 pine logs, 2 thick chestnut logs, 20 reeds, 3 ropes | by hand | - | 720 min | cabin: roof, copper chisel |
+| Storage side room | 1 | 4 mixed logs, 3 bamboo, 5 reeds, 4 nettle cords | by hand | - | 110 min | storage hut, stone axe |
+| Cabin side room | 1 | 30 cobbles, 6 clay, 20 pine logs, 1 thick chestnut log, 14 reeds, 2 ropes | by hand | - | 600 min | cabin: roof, copper chisel |
 | Log stool | 1 | 1 mixed log | by hand | - | 20 min | stone axe |
 | Reed rug | 1 | 2 reeds, 3 nettle cords | by hand | - | 60 min | stone knife |
 | Bamboo shelf | 1 | 4 bamboo, 4 nettle cords | by hand | - | 45 min | stone axe |

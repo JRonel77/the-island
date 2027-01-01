@@ -8,13 +8,15 @@ A farming and crafting game on an island, in pixel art. You wash ashore with a f
 
 **[Read the guide](https://jronel77.github.io/the-island/guide/)** · [Install](#install) · [Your first day](#your-first-day) · [Controls](#controls) · [What you can do](#what-you-can-do) · [Updates](#updates) · [Coming next](#coming-next)
 
+> **Only the browser version is up to date.** It is version 0.2.0. The Windows and Mac downloads are still version 0.1.0, without the first goals, side rooms, lasting food and the other new things. To get the newest game, play in the browser.
+
 > **Early prototype.** You can play it now, but things will change, some parts are missing, and you may meet bugs.
 
 ## Install
 
 ### Any computer, in the browser
 
-The easiest way. Nothing to install.
+The newest version, 0.2.0. Nothing to install.
 
 1. Open the [play page](https://jronel77.github.io/the-island/).
 2. Click **Step ashore**.
@@ -22,7 +24,7 @@ The easiest way. Nothing to install.
 
 ### Windows 10 or 11
 
-64-bit, 153 MB. **[Download for Windows](https://github.com/JRonel77/the-island/releases/download/v0.1.0/The-Island-Windows.zip)**
+64-bit, 153 MB. This download is the older version 0.1.0. Only the browser version has the newest update. **[Download for Windows](https://github.com/JRonel77/the-island/releases/download/v0.1.0/The-Island-Windows.zip)**
 
 1. Download the zip.
 2. Right-click it and choose **Extract All**. The game does not start from inside the zip.
@@ -31,7 +33,7 @@ The easiest way. Nothing to install.
 
 ### Mac with an Apple chip
 
-M1 or newer, macOS 13 or newer, 115 MB. **[Download for Mac](https://github.com/JRonel77/the-island/releases/download/v0.1.0/The-Island-Mac-Apple-silicon.zip)**
+M1 or newer, macOS 13 or newer, 115 MB. This download is the older version 0.1.0. Only the browser version has the newest update. **[Download for Mac](https://github.com/JRonel77/the-island/releases/download/v0.1.0/The-Island-Mac-Apple-silicon.zip)**
 
 1. Download the zip, open it, and drag **The Island** into Applications.
 2. Double-click the game. macOS says it could not check it. Click **Done**, not Move to Trash.
@@ -43,7 +45,7 @@ M1 or newer, macOS 13 or newer, 115 MB. **[Download for Mac](https://github.com/
 There is no download for these yet.
 
 1. Click the Apple menu, then **About This Mac**. If it says Intel, this is you.
-2. Play on the [play page](https://jronel77.github.io/the-island/). It is the same game.
+2. Play on the [play page](https://jronel77.github.io/the-island/). It is the newest version.
 
 ### iPhone and iPad
 
@@ -63,13 +65,13 @@ Not tested on a real one yet. Tell us how it goes.
 
 ### Your saves
 
-The game saves by itself, on your own device. Clearing your browser data deletes browser saves, and some phones do it after a week or more without a visit. To keep a copy or move to another device: **Save data**, **To a file**, then **From a file** on the other device.
+The game saves by itself, on your own device. Clearing your browser data deletes browser saves, and some phones do it after a week or more without a visit. To keep a copy or move to another device: **Save data**, **To a file**, then **From a file** on the other device. Do not move a browser save into the Windows or Mac download for now: the older version cannot read side rooms and drops them.
 
 ## Your first day
 
 You start at Home Bay, beside the beach.
 
-1. **Collect.** Walk along the beach. Pick up sticks, stones and driftwood, and pull nettles. Your hands carry 10 kg.
+1. **Collect.** Walk along the beach. Pick up sticks, stones and driftwood, and pull nettles. Your hands carry 20 kg.
 2. **Make cord and a knife.** Press **C**, or on a phone tap Bag, then Make. Two nettle stalks make a cord, one stone makes a knife.
 3. **Make an axe.** One stone becomes the axe head. Add a stick and two cords. Now you can chop trees.
 4. **Light a fire.** 4 sticks, 6 stones and a cord. Keep feeding it: a stick burns 45 minutes, driftwood over 7 hours. Fresh logs are too wet to burn.
@@ -85,6 +87,7 @@ You start at Home Bay, beside the beach.
 | Use or pick up | E, Space, or click the thing | Tap the thing |
 | Bag | B | Bag, top right |
 | Make things | C | Bag, then Make |
+| Use a quick slot | 1 to 6 | Tap the slot at the bottom |
 | Map, and walk to a place | M | Map, top right |
 | Eat, sleep, wait | V | Tap the four bars |
 | Move, turn or remove a building | E on it. R turns it | Tap the building |
@@ -102,15 +105,27 @@ Four bars at the top left: food, water, rest and warmth. Low bars make work take
 | ![Inside a log cabin in the evening, with a bed, a table and a fire](pictures/cabin.png) | **Build a home.** Raise a log cabin step by step, with a fireplace. Walk in, and place the bed, table and other furniture where you like. |
 | ![The map of the island with its 30 places](pictures/map.png) | **Explore.** Find 30 places: forests, a marsh, a hot spring, a bat cave, and a volcano 905 m high. |
 
-- Fire clay pots, boil water, cook stew, and dry, smoke or salt food for later
+- Fire clay pots, boil water, cook stew, and dry, smoke or salt food for later. Fish and bread keep you full longer than onions, milk and stew hold thirst off, and a good bed keeps you rested for longer
 - Burn charcoal, melt green stone into copper, and cast better tools
-- Clear trees, rocks and bushes to make room. The forest grows back by its own rules
+- Mark a plot with pegs and cord, and clear its trees, rocks and bushes to build there. The forest around it grows back by its own rules
 - Build a storage hut. Everything in its range can be used without carrying it
-- Make buildings longer, move them, turn them, or take them down and get half back
+- Make buildings longer, add side rooms, move them, turn them, or take them down and get half back
 
 ## Updates
 
-In the browser, reload the page to get the newest version. For Windows and Mac, download again and replace the old one. Your saves stay.
+In the browser, reload the page to get the newest version. The Windows and Mac downloads were not updated this time.
+
+### 0.2.0, 1 January 2027
+
+Browser version only. The Windows and Mac downloads stay at 0.1.0 for now.
+
+- First goals show you what to do, and a page lists what you can make right now
+- Six quick slots, buttons with their keys on them, and you can carry more
+- Side rooms for the cabin and the storage hut
+- Filling food, milk, stew and good beds now last: hunger, thirst and tiredness grow slower for a while
+- Plots for clearing land are on the Home page, next to the buildings
+- Sticks, stones and logs no longer turn up inside buildings
+- Words no longer run into each other in long lists on a phone
 
 ### 0.1.0, 31 December 2026
 

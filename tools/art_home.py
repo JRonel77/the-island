@@ -166,6 +166,9 @@ def shadow(U, V, h):
     H = half(P)[:-1]+half(P[::-1])[:-1]; m = np.ones(s.a.shape, bool)
     for (a, b), (c, d) in zip(H, H[1:]+H[:1]): m &= (c-a)*(s.Y-65-b)-(d-b)*(s.X-130-a) >= 0
     s.a[m] = C['vo0']; return s.trim()
+def passage(s, z, on):
+    """outline, but no line across an opening. on(u, v): the floor at height z that goes on in the next picture"""
+    was = s.a.copy(); s.outline(); u, v, _ = s.plane('T', z); u, v = s.uv(u, v) if hasattr(s, 'raw') else (u, v); s.a[(was < 0) & (s.a >= 0) & on(u, v)] = -1; return s
 def shadows(): return dict(sh_b_hut=shadow(2.7, 2.5, 44))
 def everything(): P = ground(); P.update(shadows()); P.update(buildings()); P.update(farmer()); P.update(icons()); return P
 def sheet(P, path, w=330, k=4, order=None):

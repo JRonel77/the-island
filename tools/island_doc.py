@@ -312,7 +312,7 @@ These are the rules the game should follow everywhere, so that a player can reas
 
 **Nothing comes from nothing.** What you make never weighs more than what went in. Burnt limestone loses 44% of its weight as gas, so 25 kg becomes 14 kg of quicklime.
 
-**Weight.** You carry 10 kg in your hands, 20 kg in a basket, 25 kg once you have better baskets and paths, and 100 kg in a handcart. A cart needs a path and slopes under 15%. Logs float, so send them down the river when you can.
+**Weight.** You carry 20 kg in your hands, 35 kg in a basket, 50 kg with a shoulder pole, 80 kg on a drag frame and 100 kg in a handcart. One log, pole or beam can be dragged on a cord on top of that. The things keep their real weights. A cart needs a path and slopes under 15%. Logs float, so send them down the river when you can.
 
 **Walking.** The times count 1.25 tiles a minute on flat ground, straight from tile to tile. The game walks 1.4, because a real path bends around trees and rocks and comes out longer. Walked in the game, 27 places take 1,519 minutes together against 1,554 here. 19 of them are within 10%. The worst is Bamboo Grove, 12 minutes instead of 16: short walks over open, flat ground hardly bend at all. On screen you always walk at the same speed. Slopes, thick forest and marsh cost more minutes on the clock instead, and a worn path costs 20% fewer. Walking a route often makes a path.
 

@@ -6,7 +6,7 @@ function bedPlace(u, v) { // one whole tile of soil, dry, level and free
   for (const [a, b] of [[0, 0], [-.4, -.4], [.4, -.4], [.4, .4], [-.4, .4]]) { const g = ground(u + a, v + b); if (wet(g) || g === BAR || g === STREAM) return 'Too wet here.'; const w = NOBED[KIND[g]]; if (w) return w; if (crag(u + a, v + b)) return 'Rock.'; if (solid(u + a, v + b, .1)) return inTheWay(u + a, v + b); }
   if (seaDist[tile(u, v)] < 3) return 'Salt spray from the sea would kill the crop. Go 3 tiles inland.';
   for (const b of S.built) { if (b.room !== undefined) continue; const [U, V] = area(b), a = U ? U / 2 : BUILD[b.k].r; if (Math.abs(b.u - u) < a + .45 && Math.abs(b.v - v) < (U ? V / 2 : a) + .45) return b.k === 'bed' ? 'There is a bed already.' : 'Something is in the way.'; }
-  for (const L of spots.values()) for (const o of L) if (!o.hide && !o.cut && !isBush(o) && Math.abs(o.u - u) < .55 && Math.abs(o.v - v) < .55) return 'Pick up what lies here first.'; if (S.drop.some(q => Math.abs(q.u - u) < .6 && Math.abs(q.v - v) < .6)) return 'A pile is in the way.'; return '';
+  for (const L of spots.values()) for (const o of L) if (!o.hide && !o.cut && !isBush(o) && Math.abs(o.u - u) < .55 && Math.abs(o.v - v) < .55) return 'Pick up what lies here first.'; if (S.drop.some(q => !q.tow && Math.abs(q.u - u) < .6 && Math.abs(q.v - v) < .6)) return 'A pile is in the way.'; return '';
 }
 const soilAt = b => H.soil[SOILOF[KIND[ground(b.u, b.v)]] || 'loam'];
 function bedBegin(b) { if (b.npk) return b; const s = soilAt(b); b.soil = s[0]; b.npk = s.slice(1); b.w = 0; return b; }
