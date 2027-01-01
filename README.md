@@ -8,7 +8,7 @@ A farming and crafting game on an island, in pixel art. You wash ashore with a f
 
 **[Read the guide](https://jronel77.github.io/the-island/guide/)** · [Install](#install) · [Your first day](#your-first-day) · [Controls](#controls) · [What you can do](#what-you-can-do) · [Updates](#updates) · [Coming next](#coming-next)
 
-> **Only the browser version is up to date.** It is version 0.2.0. The Windows and Mac downloads are still version 0.1.0, without the first goals, side rooms, lasting food and the other new things. To get the newest game, play in the browser.
+> **Only the browser version is up to date.** It is version 0.3.0. The Windows and Mac downloads are still version 0.1.0, without the goals that teach you how to live and eat, side rooms, lasting food and the other new things. To get the newest game, play in the browser.
 
 > **Early prototype.** You can play it now, but things will change, some parts are missing, and you may meet bugs.
 
@@ -16,7 +16,7 @@ A farming and crafting game on an island, in pixel art. You wash ashore with a f
 
 ### Any computer, in the browser
 
-The newest version, 0.2.0. Nothing to install.
+The newest version, 0.3.0. Nothing to install.
 
 1. Open the [play page](https://jronel77.github.io/the-island/).
 2. Click **Step ashore**.
@@ -77,7 +77,8 @@ You start at Home Bay, beside the beach.
 4. **Light a fire.** 4 sticks, 6 stones and a cord. Keep feeding it: a stick burns 45 minutes, driftwood over 7 hours. Fresh logs are too wet to burn.
 5. **Find food and water.** At low water, dig clams out of the sand and spear fish in the rock pools. A spear is 2 sticks and a cord, made at the fire. Roast your catch. Drink from streams, not from the sea.
 6. **Weave a basket.** Three willow rods, cut with the knife. It doubles what you can carry.
-7. **Build a hut.** 4 driftwood, 12 sticks, 8 reeds and 6 cords. Reeds grow at Reed Marsh, a 22-minute walk in game time. Then sleep inside: it is warmer, and nights are cold.
+7. **Build a hut.** 4 driftwood, 12 sticks, 8 reeds and 6 cords. Reeds grow at Reed Marsh, a 22-minute walk in game time. Eat and warm up by the fire, then sleep inside: nights are cold.
+8. **Eat every day.** On day 2, set two fish traps in the river near its mouth. Each takes 2 bamboo and a vine, and catches four fish a night. Roast them while it is dry, because rain puts your fire out. Then make a stone hoe, dig a garden bed and sow your seeds. Hungry with nothing to eat? Press **V**, or tap the four bars, then **Find food**.
 
 ## Controls
 
@@ -114,6 +115,17 @@ Four bars at the top left: food, water, rest and warmth. Low bars make work take
 ## Updates
 
 In the browser, reload the page to get the newest version. The Windows and Mac downloads were not updated this time.
+
+### 0.3.0, 1 January 2027
+
+Browser version only. Food was too hard to get, because the game never explained how. Now it does.
+
+- The goals go on after the first night: two fish traps, a garden bed, and food that comes back every day
+- When you are hungry, thirsty, cold or tired, the note names the quickest thing that helps
+- A reminder to cook ahead while it is dry, because rain puts fires out
+- Fish traps and garden beds start on a spot where they fit
+- The V window shows how long your food lasts and has a Find food button
+- If you faint from hunger, the note comes back with what you still need
 
 ### 0.2.0, 1 January 2027
 

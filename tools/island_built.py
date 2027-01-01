@@ -22,7 +22,7 @@ TEXT = {
 - **Rain** falls on 7, 7, 8 and 10 days of spring, summer, autumn and winter, dealt out like cards, so every season gets its share. It puts out open fires and makes you wet, and wet feels 6 °C colder. A straw cape or a roof keeps you dry.
 - **Edges.** A stone axe is blunt after 5 trees. Then chopping takes half as long again until you grind it on a cobble for 10 minutes.
 - **Loads.** Hands 20 kg, a basket 35 kg, a shoulder pole 50 kg, a drag frame 80 kg. One log can be dragged on top of that.
-- **The fish trap** stands in the river near its mouth. Four fish a night swim in, and it holds eight. A full day's work takes about four fish, so set two traps, or eat other things as well.""",
+- **The fish trap** stands in the river near its mouth. Four fish a night swim in, and it holds eight. A full day's work takes about four fish, so set two traps, or eat other things as well.\n- **The note teaches this.** After the first night its goals go on: two traps, a bottle, a hoe and a garden bed. When you are hungry, thirsty, cold or tired, it names the quickest step that helps. It also tells you to roast fish while it is dry, because rain puts out an open fire.""",
 3: """- **Your sack.** You landed with seed for four beds each of radish, peas and barley. Every harvest gives seed for two more beds. Onions start from the wild ones behind Shell Beach: each one you dig gives seed for one bed.
 - **Beds.** With a stone hoe you dig beds of one tile, about 10 square metres, in an hour each. They need real soil, three tiles away from the sea and off the paths. Beds that touch grow into one field.
 - **Growing** follows chapter 11 exactly. The bed says in how many days its crop will be ripe, and it will not let you sow what the weather would kill.
