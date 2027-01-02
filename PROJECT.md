@@ -28,8 +28,8 @@ Pear Tree Farm, the prototype below, is now **the style guide only**: it shows h
 | `tools/art_title.py` | The lettering of the title |
 | `send/The Island.html` | The same game, ready to give to someone. One file, no installing. Made anew with every build |
 | `send/The Island with my save.html`, `tools/with_save.py` | The same with your progress inside, day 41 on 2026-12-31. Not made anew by itself |
-| `send/The Island for Windows.zip` | The game as a Windows program, to give to someone. Not made anew by itself: run `tools/pack_windows.py` after a change |
-| `send/The Island for Mac (Apple silicon).zip`, `tools/pack_mac.py` | The same as a Mac app for M1 and newer, macOS 13 or newer. Not made anew by itself |
+| `send/The Island for Windows.zip` | The game as a Windows program, to give to someone, version 0.4.0. Not made anew by itself: run `tools/pack_windows.py` after a change |
+| `send/The Island for Mac (Apple silicon).zip`, `tools/pack_mac.py` | The same as a Mac app for M1 and newer, macOS 13 or newer, version 0.4.0. Not made anew by itself |
 | https://github.com/JRonel77/the-island | The public copy, put up on 2026-12-31. Play page: https://jronel77.github.io/the-island/ . Downloads are under Releases. Does not follow changes here by itself |
 | `tools/build_page.py`, `page/pictures/` | The guide for friends (https://jronel77.github.io/the-island/guide/) and the GitHub front page, both from one text. Add each new version to UPDATES and change NEXT there |
 | `desktop/`, `tools/pack_windows.py`, `tools/art_appicon.py` | The program's window, the packing (needs the unpacked Electron 45.8.3 win32-x64 folder and an empty work folder) and its icon |
@@ -82,6 +82,10 @@ Pear Tree Farm, the prototype below, is now **the style guide only**: it shows h
 | `tools/side_test.js` | 14 checks on side rooms: `await SIDETEST()` |
 | `tools/ui_test.js` | 9 checks on windows and pointing: no row twice, a reason for what cannot be done, clicks take what you see, Q, Tab, swipe and cancel: `await UITEST()`, with `true` for a finger |
 | `tools/page_pictures.py` | Takes the pictures of the guide page from the game itself |
+| `tools/film.py`, `tools/film.js` | Film real play in a copy of the game, one picture at a time, with the game's own sounds. Every scene is written down in `film.js`. `python3 tools/film.py <work folder> <scene>` |
+| `tools/trailer.py`, `page/films/` | Cuts the trailer, the moving picture behind the title, the eight clips of the first day, the clips of what you can do, and the two pictures of the GitHub front page. Run it after a new version, with an empty work folder |
+| `tools/page_font.py` | Turns the letters of the game into a web font for the headings of the guide page |
+| `tools/preview_page.py` | Shows the guide page on this Mac before it goes online: http://127.0.0.1:4190/guide/ |
 | `tools/feel_test.js` | 7 checks on footsteps, the volume slider, working movements and their speed, fire and smoke, crops, and the things around the house: `await FEELTEST()` |
 | `tools/light_test.js` | 6 checks on wet ground, sun, firelight and footprints: `await LIGHTTEST()` |
 | `tools/guide_test.js` | 10 checks on dragging, quick slots, page Now and the goals: `await GUIDETEST()`. `await LIVETEST()` lets a beginner who does only what the note says live 14 days on three islands. `await WINTERTEST()` lets it live ten winter days with only a hut |

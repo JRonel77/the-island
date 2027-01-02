@@ -2,11 +2,11 @@
 
 A farming and crafting game on an island, in pixel art. You wash ashore with a few seeds and nothing else. Everything you make follows real science.
 
-![Home Bay, where you start](pictures/beach.png)
+[![Scenes from the game: a tree falls, night comes to the camp, barley ripens, a log cabin goes up](films/island.gif)](https://jronel77.github.io/the-island/)
 
 ## [▶ Play now in your browser](https://jronel77.github.io/the-island/)
 
-**[Read the guide](https://jronel77.github.io/the-island/guide/)** · [Install](#install) · [Your first day](#your-first-day) · [Controls](#controls) · [What you can do](#what-you-can-do) · [Updates](#updates) · [Coming next](#coming-next)
+**[Watch the trailer](https://jronel77.github.io/the-island/guide/#trailer)** · **[See the first day step by step](https://jronel77.github.io/the-island/guide/#first)** · [Install](#install) · [Your first day](#your-first-day) · [Controls](#controls) · [What you can do](#what-you-can-do) · [Updates](#updates) · [Coming next](#coming-next)
 
 > **Version 0.4.0 is here, for the browser, Windows and Mac.** The Windows and Mac downloads are new too. If you have an older one, download it again. Your saves stay on your computer.
 
@@ -71,14 +71,20 @@ The game saves by itself, on your own device. Clearing your browser data deletes
 
 You start at Home Bay, beside the beach.
 
-1. **Collect.** Walk along the beach. Pick up sticks, stones and driftwood, and pull nettles. Your hands carry 20 kg.
-2. **Make cord and a knife.** Press **C**, or on a phone tap Make. Two nettle stalks make a cord, one stone makes a knife.
-3. **Make an axe.** One stone becomes the axe head. Add a stick and two cords. Now you can chop trees.
-4. **Light a fire.** 4 sticks, 6 stones and a cord. Keep feeding it: a stick burns 45 minutes, driftwood over 7 hours. Fresh logs are too wet to burn.
-5. **Find food and water.** At low water, dig clams out of the sand and spear fish in the rock pools. A spear is 2 sticks and a cord, made at the fire. Roast your catch. Drink from streams, not from the sea.
-6. **Weave a basket.** Three willow rods, cut with the knife. It doubles what you can carry.
-7. **Build a hut.** 4 driftwood, 12 sticks, 8 reeds and 6 cords. Reeds grow at Reed Marsh, a 22-minute walk in game time. Eat and warm up by the fire, then sleep inside: nights are cold.
-8. **Eat every day.** On day 2, set two fish traps in the river near its mouth. Each takes 2 bamboo and a vine, and catches four fish a night. Roast them while it is dry, because rain puts your fire out. Then make a stone hoe, dig a garden bed and sow your seeds. Hungry with nothing to eat? Press **V**, or tap the four bars, then **Find food**.
+[![Watch the trailer](films/watch.jpg)](https://jronel77.github.io/the-island/guide/#trailer)
+
+1. **Collect what you see.** Click driftwood, sticks, nettles and cobbles, which are round stones. You walk there and pick them up by yourself. Your hands carry 20 kg.
+2. **Make a cord and a knife.** You need 2 nettle stalks, 1 cobble. Press **C** to see what you can make right now. Click it, then **Make it**.
+3. **Make an axe.** You need 1 cobble, 1 stick, 2 cords. The cobble becomes the axe head first. Then click a tree. A stone axe cuts trunks up to 20 cm thick.
+4. **Light a fire.** You need 4 sticks, 6 cobbles, 1 cord. Choose a place, put wood on and light it. A stick burns 45 minutes, driftwood over 7 hours. Fresh logs are too wet to burn.
+5. **Catch your dinner.** You need 2 sticks, 1 cord for a spear. Make the spear at the fire. At low water, spear fish in the rock pools, then roast them. Drink from streams, not from the sea.
+6. **Weave a basket.** You need 3 willow rods. Cut the rods with your knife. With a basket you carry 35 kg in place of 20.
+7. **Build a hut.** You need 4 driftwood, 12 sticks, 8 reeds, 6 cords. Reeds grow at Reed Marsh, a 22-minute walk in game time. Bring things bit by bit. Eat by the fire, then sleep inside, because nights are cold.
+8. **Have food every day.** You need 2 bamboo, 1 vine for a trap. On day 2, set a fish trap in the river near its mouth. It catches four fish a night, so set two. Then make a stone hoe, dig a garden bed and sow your seeds.
+
+- **Not sure what to do?** A note at the top left names your next goal. Click it, and you walk there or the right window opens.
+- **Hungry with nothing to eat?** Press **V**, or tap the four bars, then **Find food**.
+- **Rain coming?** Cook while it is dry. Rain puts your fire out.
 
 ## Controls
 
@@ -104,13 +110,13 @@ Four bars at the top left: food, water, rest and warmth. Low bars make work take
 
 | | |
 |---|---|
-| ![A thatched hut, a campfire and a drying rack in the woods](pictures/camp.png) | **Survive.** Make stone tools, build a fire and a hut, fish the rock pools, and read the tides and the weather. |
-| ![A goat pen, a duck pen and garden beds](pictures/farm.png) | **Farm.** Grow barley, peas, radishes and onions. Water them, feed the soil with compost, and bake bread. Keep ducks for eggs and goats for milk. |
-| ![Inside a log cabin in the evening, with a bed, a table and a fire](pictures/cabin.png) | **Build a home.** Raise a log cabin step by step, with a fireplace. Walk in, and place the bed, table and other furniture where you like. |
-| ![The map of the island with its 30 places](pictures/map.png) | **Explore.** Find 30 places: forests, a marsh, a hot spring, a bat cave, and a volcano 905 m high. |
+| ![A thatched hut, a campfire and a drying rack in the woods](pictures/camp.png) | **Get through the night.** Build a fire and a hut, fish the rock pools, and read the tides and the weather. |
+| ![A goat pen, a duck pen and garden beds](pictures/farm.png) | **Grow your food.** Sow barley, peas, radishes and onions. Water them, feed the soil and bake bread. Keep ducks for eggs and goats for milk. |
+| ![Inside a log cabin in the evening, with a bed, a table and a fire](pictures/cabin.png) | **Raise a log cabin.** Build it step by step, with a fireplace. Then walk in and place the bed, the table and the rest where you like. |
+| ![A campfire lights the camp at night](pictures/night.png) | **Melt stone into copper.** Burn charcoal, fire clay pots, melt green stone into copper and cast better tools. People first did it this way about 7,000 years ago. |
+| ![The map of the island with its 30 places](pictures/map.png) | **Find 30 places.** Forests, a marsh, a hot spring, a bat cave, and a volcano 905 m high. The whole island is open from the first day. |
 
-- Fire clay pots, boil water, cook stew, and dry, smoke or salt food for later. Fish and bread keep you full longer than onions, milk and stew hold thirst off, and a good bed keeps you rested for longer
-- Burn charcoal, melt green stone into copper, and cast better tools
+- Boil water, cook stew, and dry, smoke or salt food for later. Fish and bread keep you full longer than onions, milk and stew hold thirst off, and a good bed keeps you rested for longer
 - Mark a plot with pegs and cord, and clear its trees, rocks and bushes to build there. The forest around it grows back by its own rules
 - Build a storage hut. Everything in its range can be used without carrying it
 - Make buildings longer, add side rooms, move them, turn them, or take them down and get half back
