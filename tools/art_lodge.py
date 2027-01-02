@@ -3,7 +3,7 @@ The cabin is round logs that cross at the corners on a ring of field stones, und
 Footprint 4 by 4.65 tiles; the anchor is its left corner. The strip v 0 to .65 behind the house belongs to the chimney."""
 import math, numpy as np
 from sprite import *; from iso import *; import art_gather as AG, art_farmer as AF, art_home as AH
-from art_home import thatch, pole, site, flame
+from art_home import thatch, pole, site
 from art_cabin import logs, stones, pal, ED, W_
 R = np.random.default_rng
 U, V0, V, TH = 4., .65, 4.65, .35; UC = U/2; B = 7; NL = 6; WT = B+int(ED[NL]); K = 20.; RZ = WT+K*(UC)+4; D0, D1 = 1.42, 2.58; DH = B+27; OV = .42; CH = RZ+20; C0, C1 = 1.32, 2.68; LOW = B
@@ -131,7 +131,6 @@ def inside(chim='', f=None, way=None):
         s.put('R', d-.4, lambda u, v, z: (np.abs(u-m) < .45) & (z >= 1) & (z < 19), 'or0' if f is not None else 'ln0', lit=False); s.put('T', 1.5, lambda u, v, z: (np.abs(u-m) < .4) & (v > c) & (v < d+.02), lambda u, v, z: np.where(hsh(np.floor(u*14), np.floor(v*12), 2) % 3 == 0, C['or2'] if f is not None else C['sk1'], C['ws0']))
         s.box(a-.1, d-.05, b+.1, d+.14, 24, 27, 'wl5', 'wl3', 'ws2', hi='wl5'); s.box(a-.06, d, b+.06, d+.3, 1, 3, 'sl3', 'sl1', 'ss0', hi='sl4', occ=False)
     s.lines()
-    if chim and f is not None: x, y = s.P((a+b)/2, d-.12, 3); flame(s, x, y, (12, 10, 13, 11)[f % 4], 9, f+3)
     return (s.outline() if tall else AH.passage(s, 1, lambda u, v: (u > U-.1) & (v > way[0]) & (v < way[1]))).trim()
 def front(way=None):
     """the two front walls, cut down to one log so that you can see in. way: a side room opens in the left one"""
@@ -191,7 +190,6 @@ def kiln(hot=False, turn=False):
             dx, dy = (i-mx)*d, my-j-.3*(i-mx)*d
             if -1 <= dy and (dx/7.2)**2+(max(dy, 0)/11.5)**2 < 1: e = (dx/5.2)**2+(max(dy, 0)/9.2)**2; s.px(i, j, 'ta1' if e >= 1 and dx > 0 else 'ws2' if e >= 1 else ('or2' if dy < 2 else 'or4' if dy < 4 else 'or1' if dy < 6 else 'rp1') if hot else 'ln1' if dy > 1 else 'ws0')
     o = s.outline()
-    if hot: flame(o, cx, cy-H, 9, 8, 4)
     return o.trim()
 def furnace(state=''):
     """a clay shaft in a ring of stones. Two bamboo pumps push air in through a clay pipe"""
@@ -204,7 +202,6 @@ def furnace(state=''):
     s.fill(s.disc(cx, cy-H, 8.2, 3.7), 'pa1'); s.fill(s.disc(cx, cy-H, 6, 2.5), 'or4' if 'hot' in state else 'ln1'); s.fill(s.disc(cx, cy-H+.8, 4.2, 1.4), 'wh3' if 'hot' in state else 'ln0')
     for a, b, p, q in ((-12, 3.5, 4.2, 3.4), (-5, 7, 4.4, 3.4), (4, 7.4, 4.2, 3.4), (11, 4, 4, 3.2)): AG.pebble(s, cx+a, cy+b, p, q, 0)
     o = s.outline()
-    if 'hot' in state: flame(o, cx, cy-H, 10 if state == 'hot' else 13, 7, 5 if state == 'hot' else 9)
     return o.trim()
 def beam():
     """one squared chestnut trunk, too heavy for a basket"""
@@ -218,7 +215,7 @@ def everything():
     for st in ('1', '1w'): P['cabin'+st] = cabin(st)
     for st in ('2', '2r', '3'):
         for ch in ('', 'h', 'c'): P['cabin'+st+ch] = cabin(st, ch)
-    P['cabin3c_lit'] = cabin('3', 'c', True); P['cabin_in'] = inside(); P['cabin_inh'] = inside('h'); P['cabin_inc'] = inside('c'); P.update({'cabin_inf%d' % i: inside('c', i) for i in range(3)}); P['cabin_front'] = front(); P['hearth_box'] = hearth_box(P['cabin_in'], P['cabin_inc'], HEARTHBOX[0], HEARTHBOX[1])
+    P['cabin3c_lit'] = cabin('3', 'c', True); P['cabin_in'] = inside(); P['cabin_inh'] = inside('h'); P['cabin_inc'] = inside('c'); P['cabin_inf0'] = inside('c', 0); P['cabin_front'] = front(); P['hearth_box'] = hearth_box(P['cabin_in'], P['cabin_inc'], HEARTHBOX[0], HEARTHBOX[1])
     for n in range(1, 7): P['d_cedar_log%d' % n] = AG.pile(n, 3.4, ('or1', 'rs3', 'rs1', 'ln3'), AG.CUT)
     P['d_beam'] = beam()
     P['site_cabin_base'] = site(U, V); P['sh_b_cabin_base'] = AH.shadow(U, V, 62)

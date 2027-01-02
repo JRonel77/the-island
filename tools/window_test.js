@@ -1,7 +1,7 @@
 // WINDOWTEST(): run it in the page (console), at a normal and at a phone size. It needs your save kept aside, as the other checks do.
 // draw every window in many states and look at what was really written: words over words, words out of the panel
-window.WINDOWTEST=async()=>{const I=ISLE,IT=I.D.items,bad=new Map();let n=0;
-const look=name=>{if(!I.menu)return;const L=[];I.frame();const rows=I.menu.kind==='list'&&I.menu.rows?I.menu.rows.length:1;for(let i=0;i<rows;i++){L.length=0;if(rows>1)I.menu.sel=i;I.logText(L);I.frame();I.logText(null);const b=I.menu.box;const hud=L.findIndex(q=>q[0]==='#hud');const T=L.slice(hud+1).filter(q=>q[1]<I.quickBox(0)[0]-1||q[2]<I.quickBox(0)[1]-5||I.view[1]>=257).filter(q=>q[3]>0&&(!b||q[1]>=b[0]-40&&q[2]>=b[1]&&q[2]<b[1]+b[3]));n++;
+window.WINDOWTEST=async(finger)=>{window.FINGER=finger;const I=ISLE,IT=I.D.items,bad=new Map();let n=0;
+const look=name=>{if(!I.menu)return;const L=[];I.touch=!!window.FINGER;I.frame();const rows=I.menu.kind==='list'&&I.menu.rows?I.menu.rows.length:1;for(let i=0;i<rows;i++){L.length=0;if(rows>1)I.menu.sel=i;I.logText(L);I.frame();I.logText(null);const b=I.menu.box;const hud=L.findIndex(q=>q[0]==='#hud');const T=L.slice(hud+1).filter(q=>q[1]<I.quickBox(0)[0]-1||q[2]<I.quickBox(0)[1]-5||I.view[1]>=257).filter(q=>q[3]>0&&(!b||q[1]>=b[0]-40&&q[2]>=b[1]&&q[2]<b[1]+b[3]));n++;
 for(const q of L)for(const c of String(q[0]))if(q[0]!=='#hud'&&!I.D.font[c])bad.set(name+' NO LETTER '+c+' in '+q[0],1);
 T.forEach((a,x)=>{if(b&&(a[1]<b[0]+8||a[1]+a[3]>b[0]+b[2]-6))bad.set(name+' OUT '+a[0],1);T.forEach((c,y)=>{if(y<x&&Math.abs(a[2]-c[2])<9&&a[1]<c[1]+c[3]+2&&c[1]<a[1]+a[3]+2&&Math.abs(a[1]-c[1])+Math.abs(a[2]-c[2])>2)bad.set(name+' OVER '+c[0]+' / '+a[0],1)})})}};
 const open=(name,f)=>{try{I.menu=null;f();if(!I.menu)bad.set(name+' DID NOT OPEN mode '+I.mode,1);look(name)}catch(e){bad.set(name+' ERR '+e.message+(e.stack||'').split('\n')[1],1)}};

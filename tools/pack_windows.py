@@ -2,7 +2,7 @@
 Result: send/The Island for Windows.zip. Nothing is compiled; Electron's own program is renamed and gets this game's icon and description."""
 import sys, struct, shutil, pathlib, zipfile, time
 from art_appicon import at, png, dib
-ROOT = pathlib.Path(__file__).resolve().parent.parent; NAME, VER = 'The Island', (0, 1, 0, 0); t0 = time.time()
+ROOT = pathlib.Path(__file__).resolve().parent.parent; NAME, VER = 'The Island', (0, 4, 0, 0); t0 = time.time()
 def leaves(b):                                            # every resource: (kind, name, language) -> where its size and place are written
     pe = struct.unpack_from('<I', b, 60)[0]; assert b[pe:pe+4] == b'PE\0\0'; nsec, osz = struct.unpack_from('<H', b, pe+6)[0], struct.unpack_from('<H', b, pe+20)[0]; opt = pe+24; assert struct.unpack_from('<H', b, opt)[0] == 0x20b; dirs = opt+112; rva = struct.unpack_from('<I', b, dirs+16)[0]; S = [struct.unpack_from('<IIII', b, opt+osz+40*i+8) for i in range(nsec)]
     off = lambda r: next(p+r-v for vs, v, rs, p in S if v <= r < v+max(vs, rs)); base = off(rva); out = {}
@@ -36,7 +36,7 @@ if __name__ == '__main__':
     SRC, WORK = map(pathlib.Path, sys.argv[1:3]); out = WORK/NAME; assert not out.exists(), 'work folder is not empty'; shutil.copytree(SRC, out); (out/'electron.exe').rename(out/(NAME+'.exe')); (out/'electron_wer.dll').rename(out/(NAME+'_wer.dll')); (out/'resources'/'default_app.asar').unlink(); (out/'LICENSE').rename(out/'LICENSE.electron.txt'); app = out/'resources'/'app'; app.mkdir()
     for n in ('main.js', 'package.json'): shutil.copyfile(ROOT/'desktop'/n, app/n)
     (app/'icon.png').write_bytes(png(at(256))); shutil.copyfile(ROOT/'island'/'index.html', app/'index.html'); dress(out/(NAME+'.exe'))
-    (out/'READ ME FIRST.txt').write_text('THE ISLAND\r\n\r\n1. Unzip the whole folder first. Do not start the game from inside the zip.\r\n2. Double-click "The Island.exe".\r\n3. If Windows says "Windows protected your PC": the program is not signed.\r\n   If you got it from someone you trust, click "More info", then "Run anyway".\r\n\r\nF11 makes it full screen. H shows the keys.\r\nThe game saves itself. It needs no internet.\r\nFor Windows 10 or 11, 64-bit.\r\n', newline='')
+    (out/'READ ME FIRST.txt').write_text('THE ISLAND\r\n\r\n1. Unzip the whole folder first. Do not start the game from inside the zip.\r\n   Updating? Close the game and use the new folder. Your saves stay on this PC.\r\n2. Double-click "The Island.exe".\r\n3. If Windows says "Windows protected your PC": the program is not signed.\r\n   If you got it from someone you trust, click "More info", then "Run anyway".\r\n\r\nF11 makes it full screen. H opens the menu with all keys.\r\nThe game saves itself. It needs no internet.\r\nFor Windows 10 or 11, 64-bit.\r\n', newline='')
     z = ROOT/'send'/(NAME+' for Windows.zip'); z.unlink(missing_ok=True)
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as Z:
         for p in sorted(out.rglob('*')):

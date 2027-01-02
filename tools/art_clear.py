@@ -1,6 +1,6 @@
 """Clearing land: what is left of a bush, rocks that the fire has cracked, the fire itself, and pegs with a cord round a patch."""
 import math, numpy as np
-from sprite import *; from iso import hsh; import art_home as AH, art_gather as AG
+from sprite import *; from iso import hsh; import art_fire as FI, art_gather as AG
 def bush_stub(seed=0):
     s = Spr(28, 18, 13, 13)
     for i, (x, y, L, d) in enumerate(((6, 12, 5, -.35), (9, 11, 6, -.1), (12, 13, 7, .05), (15, 11, 6, .2), (18, 13, 5, .4), (11, 9, 4, -.2), (16, 9, 5, .1))):
@@ -23,9 +23,10 @@ def cracked(q, seed):
             i = int(x)
             if 0 < i < q.w-1 and m[y, i]: s.a[y, i] = C['ln1']; m[y, i+1] and rng.random() < .6 and s.a.__setitem__((y, i+1), C['wh1'])
     return s
+TONGUES = [[FI.flames(8, 11, h, sd, (3.4, 5.5)) for h in (14, 18)] for sd in (3, 5)]
 def blaze(f, w):
     s = Spr(w+20, 44, w/2+10, 38)
-    for i, (x, y, h) in enumerate(((-.46, 0, 15), (.46, 0, 14), (-.2, 3, 17), (.2, 3, 19), (0, 4, 14))): AH.flame(s, w/2+10+x*w, 37+y, h*(.82+.12*((f*2+i) % 4)), 9, f*7+i)
+    for i, (x, y, h) in enumerate(((-.46, 0, 15), (.46, 0, 14), (-.2, 3, 17), (.2, 3, 19), (0, 4, 14))): FI.lay(s, FI.parts(TONGUES[i % 2][h > 15][(f+i*3) % 8])[0], w/2+10+x*w, 37+y)
     for x, y, d in ((-.42, 2, 6), (-.1, 5, -7), (.2, 4, 7), (.42, 1, -5)): AG.limb(s, w/2+10+x*w-d/2, 38+y, w/2+10+x*w+d/2, 36+y, 2, 1.6, ('bk0', 'ln3', 'ln1'), .2)
     return s.outline().trim()
 def rope(n):
@@ -48,7 +49,7 @@ def everything(SP):
     P = dict(c_bush=bush_stub(), peg=peg(), cord5=rope(5), cord3=rope(3))
     for k in ('granite', 'lava', 'reef'):
         for i in (1, 2): P['k_%s%d' % (k, i)] = cracked(SP['%s%d' % (k, i)], i)
-    for f in range(3): P.update({'blaze1_%d' % f: blaze(f, 24), 'blaze2_%d' % f: blaze(f, 36)})
+    for f in range(8): P.update({'blaze1_%d' % f: blaze(f, 24), 'blaze2_%d' % f: blaze(f, 36)})
     for k, L in ICONS.items(): P['i_'+k] = ascii_spr(L, K, 0, 0).outline().trim()
     return P
 if __name__ == '__main__':

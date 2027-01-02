@@ -30,7 +30,7 @@ function roomLook(b) { const n = lookOf(b), w = SIDE[b.k] && openRoof(b) && wing
 function sillLine(b, w, far) { const [U] = area(b), q = wayOf(b, 1), T = .4; return X => { const c = b.t ? U - X / 14 : (X - 14 * U) / 12; return c < q[0] - .1 || c > q[1] + .1 ? far(X) : b.t ? -8 * X / 14 - 8 * T * (1 + 12 / 14) : 8 * (c - U) - 8 * T * (1 + 14 / 12); }; }
 // with a side room on the right the fireplace is a drawing of its own
 function hearthStrips(b, name, one, W, far) {
-  const s = /^cabin_in(h|c|f\d)/.exec(name); if (!s) return []; const f = F['cabin_fire_' + s[1] + turnTag(b)], n = b.t ? (b.x || 0) * BAY.cabin_base.d : 0, o = cutUp(f, { ...one, x: one.x + R(14 * n), y: one.y - R(8 * n) }, W, X => far(clamp(X + R(14 * n), 0, W)) + R(8 * n), { inside: 1, top: 100 }); for (const q of o) q.y += 4.7; if (s[1][0] === 'f') o.forEach((q, i) => { q.flick = i * 6; q.fire = 1; q.long = turnTag(b); }); return o;
+  const s = /^cabin_in(h|c|f\d)/.exec(name); if (!s) return []; const f = F['cabin_fire_' + s[1] + turnTag(b)], n = b.t ? (b.x || 0) * BAY.cabin_base.d : 0, o = cutUp(f, { ...one, x: one.x + R(14 * n), y: one.y - R(8 * n) }, W, X => far(clamp(X + R(14 * n), 0, W)) + R(8 * n), { inside: 1, top: 100 }); for (const q of o) q.y += 4.7; return o;
 }
 // the lit windows you see from outside. That of a side room on the right is hidden behind the corner of the house
 const panes = c => { const L = [], l = wingAt(c, -1), q = SIDE.cabin_base; if (!l) L.push(out(c, 0, 2.62)); for (let i = 1; i <= (c.x || 0); i++) L.push(out(c, 0, 2.62 + 2 * i)); if (l) L.push(out(c, -.66, q.c + q.d)); return L; };
@@ -45,7 +45,7 @@ function whySide(b, dir) { const q = SIDE[b.k]; if (wingAt(b, dir)) return 'ther
 const sideText = (b, dir) => (dir < 0) === !b.t ? 'On the left' : 'On the right', isBehind = dir => dir > 0;
 function sideMenu(b) {
   const q = SIDE[b.k], m = recipe(q.k), L = b.t ? [1, -1] : [-1, 1]; return { title: 'Add a side room', text: 'A low room under its own roof, ' + fine(q.w) + ' by ' + fine(q.d) + ' paces' + (q.kg ? ', for ' + q.kg + ' kg more' : '') + '. An opening in the wall leads into it. It takes ' + hours(m.min * slow()) + ' of work, ' + Object.entries(m.use).map(([k, n]) => fine(n) + ' ' + many(k, n)).join(', ') + '.',
-    rows: [...L.map(dir => { const why = whySide(b, dir); return row(q.k, sideText(b, dir), why || (isBehind(dir) ? 'behind the roof' : 'in full view'), !why, () => startSide(b, dir)); }), row('hand', 'Back', '', true, () => openBuilt(b))] };
+    rows: [...L.map(dir => { const why = whySide(b, dir); return row(q.k, sideText(b, dir), why || (isBehind(dir) ? 'behind the roof' : 'in full view'), !why, () => startSide(b, dir)); }), { ...row('back', 'Back', '', true, () => openBuilt(b)), lay: 'foot' }] };
 }
 const sideRow = b => { const n = wingsOf(b).length, w = bayOf(b); return row(SIDE[b.k].k, 'Add a side room', n > 1 ? 'one on each side' : w ? 'you are building one part' : n ? 'one of two is there' : '', n < 2 && !w, () => openList(() => sideMenu(b), b)); };
 function startSide(b, dir) { const why = whySide(b, dir); if (why) { say(up1(why) + '.', 3); sound('no'); return false; } const s = sideSpot(b, dir), q = { id: S.nextId = (S.nextId || 0) + 1, k: SIDE[b.k].k, u: s.u, v: s.v, day: S.day, has: {}, of: b.id, dir, ...(b.t ? { t: 1 } : {}), site: { got: {}, min: 0 } }; S.built.push(q); raise(); fillSite(q); openList(() => siteMenu(q), q); save(); return true; }

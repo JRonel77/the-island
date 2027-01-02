@@ -30,6 +30,9 @@ def slot(on=False):
     n = 20; s = Spr(n, n); s.a[:] = C['ln3']; m = (s.X > 1) & (s.X < n-1) & (s.Y > 1) & (s.Y < n-1); s.fill(m, 'wl4' if not on else 'or5'); s.fill(m & (s.Y > n-3), 'wl2' if not on else 'or3'); s.fill(m & (s.X < 2.6), 'wl2' if not on else 'or3'); i = (s.X > 3) & (s.X < n-3) & (s.Y > 3) & (s.Y < n-3); s.fill(i, 'rl3' if not on else 'wh2'); s.fill(i & (s.Y < 4.6), 'rl1' if not on else 'wh1'); s.fill(i & (s.X > n-4.6), 'rl2' if not on else 'wh1'); h = hsh(s.X.astype(int)//2, s.Y.astype(int), 8) % 23; s.fill(i & (h == 0), 'rl2' if not on else 'wh1')
     for x, y in ((0,0),(n-1,0),(0,n-1),(n-1,n-1)): s.a[y, x] = -1
     return s
+def btn():
+    """a button you can press: the same wood frame with light paper in it. The darker slot stays for things lying in a store"""
+    s = slot(); i = (s.X > 3) & (s.X < 17) & (s.Y > 3) & (s.Y < 17); s.fill(i, 'wh1'); s.fill(i & (s.Y < 4.6), 'wh0'); s.fill(i & (s.X > 15.4), 'wh0'); h = hsh(s.X.astype(int)//2, s.Y.astype(int), 8) % 23; s.fill(i & (h == 0), 'wh0'); return s
 def bar():
     s = Spr(46, 9); s.a[:] = C['ln0']; m = (s.X > 1) & (s.X < 45) & (s.Y > 1) & (s.Y < 8); s.fill(m, 'ws0'); s.fill(m & (s.Y < 2.6), 'ln2')
     for x, y in ((0,0),(45,0),(0,8),(45,8)): s.a[y, x] = -1
@@ -42,4 +45,13 @@ def arrow(d='d'):
     R = ['.....yW.....','.....yyW....','.....yyyW...','WWWWWyyyyW..','yyyyyyyyyyW.','OOOOyyyyyyyy','OOOOOOOOOOo.','oooooOOOOo..','.....OOOo...','.....OOo....','.....oo.....']
     L = ['.....yW.....','....yyW.....','...OyyW.....','..OOyyyWWWWW','.OOOyyyyyyyy','OOOOOyyyyyyy','.oOOOOOOOOOO','..oOOOoooooo','...oOOo.....','....oOo.....','.....oo.....']
     return ascii_spr(dict(d=D, u=U, l=L, r=R)[d], KEY).outline().trim()
-def pieces(): return dict(ui_arrow=arrow(), ui_arrow_l=arrow('l'), ui_arrow_r=arrow('r'), ui_arrow_u=arrow('u'), ui_panel=panel(), ui_plate=plate(), ui_note=note(), ui_slot=slot(), ui_slot_on=slot(True), ui_bar=bar())
+ICONS = dict(   # one picture for each thing you do with a building
+    move=['.....y.....','....yyy....','...yyOyy...','.....O.....','..y..O..y..','.yyOOOOOyy.','..o..O..o..','.....O.....','...ooOoo...','....ooo....','.....o.....'],
+    turn=['...yyyyy...','..yyOOOyy..','.yyO...Oyy.','.yO.....yyW','.yO....yyyyy','.OO.....yyy.','.Oo......y..','.ooo........','..ooo...oo..','...ooOOOo...','....oooo....'],
+    back=['.....y.....','....yy.....','...yyy.....','..yyyyyyyy.','.yyyyyyyyyy','..OOOOOOOO.','...OOo.....','....oo.....','.....o.....'],
+    go_in=['.....llllll','.....lddddl','..y..lddddl','..yy.lddddl','yyyyyydddul','yyyyyyyddul','OOOOOOdddul','..OO.lddddl','..o..lddddl','.....lddddl','.....llllll'],
+    eye=['....yyyyy....','..yywwwwwyy..','.ywwwoOowwwy.','ywwwwOKOwwwwy','.ywwwoOowwwy.','..yywwwwwyy..','....yyyyy....'],
+    apart=['.sss.......','ssSSs......','sSSSSsw....','sSSSwws....','.sSwwss....','..wwsss....','.wwk.......','wwk........','wk......ppp','....ppppPP.','.ppPPPP....'])
+ICKEY = dict(KEY, K='ln0', l='wl3', d='ln1', u='wl5', s='sl2', S='sl4', w='wl4', k='wl1', p='wl5', P='wl3')
+def icons(): return {'i_'+k: ascii_spr([r.ljust(max(map(len, v)), '.') for r in v], ICKEY).outline().trim() for k, v in ICONS.items()}
+def pieces(): return dict(icons(), ui_btn=btn(), ui_arrow=arrow(), ui_arrow_l=arrow('l'), ui_arrow_r=arrow('r'), ui_arrow_u=arrow('u'), ui_panel=panel(), ui_plate=plate(), ui_note=note(), ui_slot=slot(), ui_slot_on=slot(True), ui_bar=bar())

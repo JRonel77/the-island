@@ -102,4 +102,4 @@ function paintLand() {
 }
 function landBegin() { S.land = (S.land || []).filter(q => q.length === 4); P.clear = null; paintLand(); }
 // flames while a rock is heated, drawn in front of it
-function landFire(S2) { const a = P.act; if (!a || !a.hot) return; const o = a.hot, big = rockOf(o).min > 90 ? 2 : 1; S2.push({ y: o.y + (big > 1 ? 5 : 3), x: o.x, z: o.z, f: F['blaze' + big + '_' + Math.floor(clock * 8) % 3], top: 6 }); if (Math.random() < .25) parts.push({ x: o.x + rnd(-8, 8), y: o.y - o.z - rnd(14, 24), vx: rnd(0, 6), vy: rnd(-18, -9), g: -2, c: pick(['wh0', 'rl2', 'rl1']), t: 0, d: rnd(.8, 1.6), s: pick([1, 2]) }); }
+function landFire(S2) { const a = P.act; if (!a || !a.hot) return; const o = a.hot, big = rockOf(o).min > 90 ? 2 : 1; S2.push({ y: o.y + (big > 1 ? 5 : 3), x: o.x, z: o.z, f: F['blaze' + big + '_' + Math.floor(clock * 11) % 8], top: 6 }); if (puffDue(o, 1 / 60, 5)) smokeUp('puff', o.x + rnd(-7, 7), o.y - o.z - rnd(20, 26), rnd(1.6, 2.6), -15); }

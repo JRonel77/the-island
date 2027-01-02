@@ -1,19 +1,11 @@
 """The first night and what follows: campfire, hut, tide pools, clams, and the farmer spearing, eating and sleeping.
 Every building stands on posts or walls you can see, and has real depth. Same light and palette as the rest."""
 import math, numpy as np
-from sprite import *; from iso import *; import art_gather as AG, art_farmer as AF, art_props as AP
+from sprite import *; from iso import *; import art_gather as AG, art_farmer as AF, art_props as AP, art_fire as FI
 from art_cabin import logs, stones, tiles, pal
 R = np.random.default_rng
 # ---------- fire
-def flame(s, x, y, h, w, seed):
-    """three tongues, hot in the middle"""
-    rng = R(seed); T = [(0, 1.), (-w*.42, .62+.1*rng.random()), (w*.42, .66+.12*rng.random())]; k0 = rng.uniform(-1.2, 1.2)
-    for c, a in (('or2', 1.), ('or4', .74), ('or5', .46), ('wh3', .2)):
-        for dx, t in T:
-            H = h*t*(a**.7); W = w*.40*a*(.65+.35*t)
-            for j in range(int(H)):
-                q = j/max(H, 1); ww = W*(1-q)**.7*(1+.5*math.sin(q*3.1)); cx = x+dx*(1-q*.5)*a+k0*q*q*1.6
-                for i in range(int(round(-ww)), int(round(ww))+1): s.px(cx+i, y-j, c)
+CAMP, LOW = FI.flames(FI.N, 19, 21, 5), FI.flames(8, 9, 9, 3, (3, 5))      # the same fire every time, so a picture is drawn once
 RING = ((-10, 0, 3.6, 2.8, 0), (-7, 4, 3.8, 3, 1), (0, 6, 4, 3.1, 1), (7.5, 4, 3.8, 3, 1), (10, 0, 3.5, 2.7, 1)); BACK = ((-6.5, -4, 3.4, 2.6, 0), (0, -5.5, 3.6, 2.7, 1), (6.5, -4, 3.4, 2.6, 0))
 def campfire(state, f=0):
     s = Spr(44, 52, 22, 40); x, y = 22, 38
@@ -27,10 +19,13 @@ def campfire(state, f=0):
         for a, b, c, d in ((-7, 1, 3, -7), (7, 1, -3, -7), (-2, 3, 1, -8), (4, 3, -1, -7)): AG.limb(s, x+a, y+b, x+c, y+d, 2.4, 1.8, w, .3)
         if state == 'low':
             for a, b, c in ((-3, 0, 'or2'), (-1, 1, 'or4'), (2, 0, 'or2'), (0, -1, 'or0'), (3, 1, 'or0'), (-4, 1, 'rp1')): s.px(x+a, y+b, c); s.px(x+a+1, y+b, c)
-            flame(s, x, y, 7+f % 2, 5, f)
-        if state == 'on': flame(s, x, y+1, (20, 17, 22, 18)[f], 13, f+3)
+            fire = FI.parts(LOW[f])
+        if state == 'on': fire = FI.parts(CAMP[f])
+        if state in ('low', 'on'): FI.lay(s, fire[0], x, y+1)
     for a, b, p, q, k in RING: AG.pebble(s, x+a, y+b, p, q, k)
-    return s.outline().trim()
+    s = s.outline()
+    if state in ('low', 'on'): FI.lay(s, fire[1], x, y+1)
+    return s.trim()
 # ---------- reed thatch: long bundles in thick courses, each with a combed, ragged edge
 def thatch(d, p, lit, seed, hh=9.):
     """d: px down the slope, p: px along"""
@@ -116,12 +111,13 @@ def reed_cut():
 # ---------- the farmer
 SPEAR = dict(back=(['W............', '.S...........', '..hm.........', '...hm........', '....hm.......', '.....hm......', '......hm.....', '.......hm....', '........hm...', '.........hm..', '..........hm.'], 6, 6),
              up=(['.........S', '........hm', '.......hm.', '......hm..', '.....hm...', '....hm....', '...hm.....', '..hm......', '.hm.......', 'hm........'], 4, 5),
+             mid=(['..........SW', '.......hhhS.', '....hhhmmm..', '.hhhmmm.....', 'hmmm........'], 4, 3),
              fwd=(['hm..........', '.hm.........', '..hhm.......', '....hhm.....', '......hhm...', '........hhm.', '..........SW'], 3, 2))
 FOOD = (['oOy', '.oO'], 0, 1)
 def farmer():
     out = {}
     for face, back, flip in (('se', 0, 0), ('sw', 0, 1), ('ne', 1, 0), ('nw', 1, 1)):
-        for i, (d, sw, h, bb) in enumerate((('up', (9, 11), (10, 11), 1), ('up', (8, 9), (9, 8), 1), ('fwd', (11, 18-2*back), (12, 19-2*back), 0))): out['f_%s_spear%d' % (face, i)] = AF.pose(back, flip, SPEAR[d], None, bb, h, swing=sw, legs=((-1, 0, 0), (1, 0, 0)))
+        for i, (d, sw, h, bb) in enumerate((('up', (9, 11), (10, 11), 1), ('up', (8, 9), (9, 8), 1), ('fwd', (11, 18-2*back), (12, 19-2*back), 0), ('mid', (10, 14-back), (11, 14-back), 0))): out['f_%s_spear%d' % (face, i)] = AF.pose(back, flip, SPEAR[d], None, bb, h, swing=sw, legs=((-1, 0, 0), (1, 0, 0)))
         K0 = AF.K; AF.K = dict(K0, o='or1', O='or3', y='or5')
         out['f_%s_eat0' % face] = AF.pose(back, flip, FOOD, None, 0, (9, 11), swing=(8, 13)); out['f_%s_eat1' % face] = AF.pose(back, flip, FOOD, None, 0, (10, 14), swing=(9, 15)); AF.K = K0
     for i in range(2): out['f_sleep%d' % i] = asleep(i)
@@ -153,7 +149,7 @@ def icons(I=I, G=G):
 def ground():
     P = {'pool%d' % f: pool(f) for f in range(2)}; P.update({'clam%d' % k: clam(k) for k in range(2)}); P.update(c_clam=clam_dug(), c_reed=reed_cut(), c_pool=pool(-1), d_reeds=AG.bundle(('ta2', 'pa1', 'ta1', 'ta0'), 7, tip='pa2')); return P
 def buildings():
-    P = dict(campfire_new=campfire('new'), campfire_out=campfire('out'), hut=hut(), site_hut=site(2.7, 2.5), site_hut1=site(2.7, 2.5, 1)); P.update({'campfire_on%d' % f: campfire('on', f) for f in range(4)}); P.update({'campfire_low%d' % f: campfire('low', f) for f in range(2)}); return P
+    P = dict(campfire_new=campfire('new'), campfire_out=campfire('out'), hut=hut(), site_hut=site(2.7, 2.5), site_hut1=site(2.7, 2.5, 1)); P.update({'campfire_on%d' % f: campfire('on', f) for f in range(len(CAMP))}); P.update({'campfire_low%d' % f: campfire('low', f) for f in range(len(LOW))}); return P
 def shadow(U, V, h):
     """what a building throws on the ground: its own floor, drawn out to the left. The middle of the picture is its left corner"""
     s = Spr(260, 130, 130, 65); pts = [(14*u+12*v-k*h*.62, 8*(v-u)-k*h*.10) for k in (0, 1) for u, v in ((0, 0), (U, 0), (U, V), (0, V))]; P = sorted(pts)

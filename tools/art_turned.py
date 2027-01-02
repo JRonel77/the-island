@@ -103,7 +103,7 @@ def everything():
     for n in (0, 1, 2):
         x = '_x%d' % n if n else ''; h, s, t, c = 2.5+B1*n, 2.3+B1*n, 2.3+B1*n, 4.65+B2*n
         P.update({'hut'+x: turned(2.7, h, lambda: AH.hut(n)), 'hut_in'+x: turned(2.7, h, lambda: AI.hut_in(n)), 'hut_front'+x: turned(2.7, h, lambda: AI.hut_front(n)), 'shed_in'+x: turned(3., s, lambda: AI.shed_in(n)), 'shed_front'+x: turned(3., s, lambda: AI.shed_front(n)), 'storehouse'+x: turned(2.6, t, lambda: AS.storehouse(2, n))}); P.update({'shed%d%s' % (k, x): turned(3., s, lambda: SH.shed(k, n)) for k in range(8)})
-        L = lambda f: turned(4., c, lambda: AI.lodge(n, f)); P.update({'cabin3'+x: L(lambda: LO.cabin('3')), 'cabin3c'+x: L(lambda: LO.cabin('3', 'c')), 'cabin3c_lit'+x: L(lambda: LO.cabin('3', 'c', True)), 'cabin_in'+x: L(LO.inside), 'cabin_inc'+x: L(lambda: LO.inside('c')), 'cabin_front'+x: L(LO.front)}); P.update({'cabin_inf%d%s' % (i, x): L(lambda: LO.inside('c', i)) for i in range(3)})
+        L = lambda f: turned(4., c, lambda: AI.lodge(n, f)); P.update({'cabin3'+x: L(lambda: LO.cabin('3')), 'cabin3c'+x: L(lambda: LO.cabin('3', 'c')), 'cabin3c_lit'+x: L(lambda: LO.cabin('3', 'c', True)), 'cabin_in'+x: L(LO.inside), 'cabin_inc'+x: L(lambda: LO.inside('c')), 'cabin_front'+x: L(LO.front)}); P['cabin_inf0'+x] = L(lambda: LO.inside('c', 0))
         P.update({'sh_b_hut'+x: AH.shadow(h, 2.7, 44), 'sh_b_shed'+x: AH.shadow(s, 3., 60), 'sh_b_storehouse'+x: AH.shadow(t, 2.6, 74), 'sh_b_cabin_base'+x: AH.shadow(c, 4., 62)})
         if n: continue
         for st in ('1', '1w'): P['cabin'+st] = L(lambda: LO.cabin(st))

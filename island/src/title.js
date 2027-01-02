@@ -9,16 +9,16 @@ const HOMES = ['cabin_base', 'hut', 'shed', 'campfire'];
 function titleView() { mode = 'title'; menu = null; toasts = []; card = null; fade = null; K.clear(); fast = false; titleSel = 0; begin(load()); S.t = 1035; const k = HOMES.find(k => S.built.some(b => b.k === k)), b = S.built.find(b => b.k === k); titleView.low = b ? .3 : 0; titleView.at = b ? [SX(b.u, b.v), FY(b.u, b.v) - hgt(b.u, b.v) - 26] : [SX(PLACE.beach.u, PLACE.beach.v) + 20, FY(PLACE.beach.u, PLACE.beach.v) - 34]; }
 function goTitle() { save(); sound('open'); titleView(); }
 function playSlot(i, fresh) { if (mode === 'play') save(); wake(); pickSlot(i); const s = fresh ? null : load(i); K.clear(); fast = false; fade = null; begin(s); mode = 'play'; menu = null; here = null; card = null; sound('open'); save(); say(s ? 'Welcome back. It is day ' + S.day + '.' : 'You wake up on a beach with nothing. The note on the left tells you what to do first.', 7); }
-function titleRows() { return [...(used(slot) ? [['Carry on', () => playSlot(slot)]] : []), [used(slot) ? 'New game' : 'Step ashore', newGame], ['Save data', openSaves], ['Help', openHelp], [mute ? 'Sound: off' : 'Sound: on', () => { mute = !mute; if (!mute) { wake(); sound('open'); } }]]; }
+function titleRows() { return [...(used(slot) ? [['Carry on', () => playSlot(slot)]] : []), [used(slot) ? 'New game' : 'Step ashore', newGame], ['Save data', openSaves], ['Help', openHelp], ['Sound', () => setMute(!mute), titleRows.bar || (titleRows.bar = { x: 0, w: 50 })]]; }
 function newGame() { const i = used(slot) ? firstFree() : slot; if (i >= 0) return playSlot(i, true); openSaves(); menu.note = 'All four are in use. Erase one to begin a new island.'; }
 function titleGo(i) { const r = titleRows()[i]; if (r) { wake(); r[1](); } }
-function titleKey(k) { const n = titleRows().length; if (['arrowdown', 's', 'arrowup', 'w'].includes(k)) { titleSel = (titleSel + (k === 'arrowdown' || k === 's' ? 1 : n - 1)) % n; sound('open'); } else if (['enter', ' ', 'e'].includes(k)) titleGo(titleSel); else if (k === 'h') openHelp(); }
+function titleKey(k) { const n = titleRows().length; if (['arrowdown', 's', 'arrowup', 'w'].includes(k)) { titleSel = (titleSel + (k === 'arrowdown' || k === 's' ? 1 : n - 1)) % n; sound('open'); } else if (['enter', ' ', 'e'].includes(k)) titleGo(titleSel); else if (k === 'h') openHelp(); else if (['arrowleft', 'a', 'arrowright', 'd'].includes(k) && titleRows()[titleSel][2]) setVol((mute ? 0 : vol) + (/d|right/.test(k) ? 1 : -1)); }
 function drawTitle() {
   titleAt = []; if (menu) return; const rows = titleRows(), f = F.ui_logo, w = 104, s = used(slot) ? dayOf(S.day) + ', ' + nameAt(S) : 'Thirty places to find', say1 = lines(s, VW - 30)[0], H = f[3] + 30 + rows.length * 19 + 4, y = Math.max(4, Math.min(VH - H - 6, R(VH * .16))), x = (VW - f[2]) >> 1; img('ui_logo', x, y);
   // a gull on the l, that looks about
   { const q = F['gull_' + (Math.floor(clock / 3.7) % 3 ? 'l' : 'r') + (clock % 5.3 < .5 ? 1 : 0)]; X.drawImage(AC2, q[0], q[1], q[2], q[3], x + LOGO_L - q[4], y + 2 - q[5], q[2], q[3]); }
   const pw = width(say1) + 20, a = (VW - pw) >> 1; nine('ui_plate', a, y + f[3] + 5, pw, 19, 6); text(say1, a + 10, y + f[3] + 11, 'wh2');
-  rows.forEach(([r], i) => { const c = (VW - w) >> 1, b = y + f[3] + 30 + i * 19; nine(i === titleSel ? 'ui_slot_on' : 'ui_slot', c, b, w, 17, 5); text(r, c + ((w - width(r)) >> 1), b + 5, 'ln2'); titleAt.push([c, b, w, 17]); });
+  rows.forEach(([r, , bar], i) => { const c = (VW - w) >> 1, b = y + f[3] + 30 + i * 19; nine(i === titleSel ? 'ui_slot_on' : 'ui_slot', c, b, w, 17, 5); text(r, bar ? c + 9 : c + ((w - width(r)) >> 1), b + 5, 'ln2'); if (bar) { bar.x = c + w - bar.w - 8; volBar(bar.x, b + 5, bar.w); } titleAt.push([c, b, w, 17]); });
 }
 const LOGO_L = 116;
 const dayOf = d => SEASON[Math.floor((d - 1) / 28) % 4] + ', day ' + d, nameAt = s => D.places.reduce((a, b) => Math.hypot(a.u - s.u, a.v - s.v) < Math.hypot(b.u - s.u, b.v - s.v) ? a : b).name;
@@ -50,7 +50,7 @@ function savesKey(k) {
   if (d) savesPick((menu.sel + d + SLOTS) % SLOTS); else if (e) { menu.btn = clamp(menu.btn + e, 0, L.length - 1); sound('open'); } else if (['enter', ' ', 'e'].includes(k)) L[Math.min(menu.btn, L.length - 1)][1]();
 }
 function drawSaves() {
-  const W = Math.min(VW - 6, 268), ch = clamp(Math.floor((VH - 8 - 84) / SLOTS), 20, 36), HH = 84 + SLOTS * ch, x = (VW - W) >> 1, y = Math.max(2, (VH - HH) >> 1), in_ = W - 30, small = ch < 30; menu.box = [x, y, W, HH]; menu.hit = [];
+  const W = Math.min(VW - 6, 268), ch = clamp(Math.floor((VH - 8 - 67 - BH()) / SLOTS), 20, 36), HH = 67 + BH() + SLOTS * ch, x = (VW - W) >> 1, y = Math.max(2, (VH - HH) >> 1), in_ = W - 30, small = ch < 30; menu.box = [x, y, W, HH]; menu.hit = [];
   nine('ui_panel', x, y, W, HH, 10); text('Save data', x + 16, y + 14, 'rp0'); text('×', x + W - 20, y + 14, 'rp0'); rect('wh0', x + 15, y + 25, W - 30, 1);
   for (let i = 0; i < SLOTS; i++) {
     const a = x + 13, b = y + 30 + i * ch, on = i === menu.sel, s = load(i), h = ch - 2, r = a + W - 26 - 7; nine(on ? 'ui_slot_on' : 'ui_slot', a, b, W - 26, h, 5); menu.hit.push([a, b, W - 26, h, () => savesPick(i)]); const c = small ? 'ln2' : 'ln1', m = small ? b + ((h - 7) >> 1) : b + 7, t0 = a + 32;
@@ -59,5 +59,5 @@ function drawSaves() {
     if (!small) { const p = nameAt(s), l = home + '. ' + p, z = i === slot ? whenOf(s.at) : '', room = r - t0 - (z ? width(z) + 8 : 0); text(width(l) <= room ? l : home, t0, b + 19, 'ta0'); if (z) text(z, r - width(z), b + 19, 'ta0'); }
   }
   const b0 = y + 30 + SLOTS * ch + 4; lines(menu.note || (used(menu.sel) ? 'The game saves itself as you play.' : 'Begin here, or bring a save from a file.'), in_)
-    .slice(0, 1).forEach(l => text(l, x + 16, b0, menu.sure ? 'rp0' : 'ta0')); let c = x + 15; const L = saveButtons(); menu.btn = clamp(menu.btn, 0, L.length - 1); L.forEach(([s, fn], i) => { const w = width(s) + 14; nine(i === menu.btn ? 'ui_slot_on' : 'ui_slot', c, b0 + 13, w, 17, 5); text(s, c + 7, b0 + 18, 'ln2'); menu.hit.push([c, b0 + 13, w, 17, () => { menu.btn = i; fn(); }]); c += w + 4; });
+    .slice(0, 1).forEach(l => text(l, x + 16, b0, menu.sure ? 'rp0' : 'ta0')); let c = x + 15; const L = saveButtons(); menu.btn = clamp(menu.btn, 0, L.length - 1); L.forEach(([s, fn], i) => { const w = width(s) + 14; nine(i === menu.btn ? 'ui_slot_on' : 'ui_btn', c, b0 + 13, w, BH(), 5); text(s, c + 7, b0 + 13 + ((BH() - 7) >> 1), 'ln2'); menu.hit.push([c, b0 + 13, w, BH(), () => { menu.btn = i; fn(); }]); c += w + 4; });
 }

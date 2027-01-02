@@ -37,67 +37,11 @@ def ore_cut(k=0): s = Spr(44, 26, 22, 18); [stone(s, *q) for q in ((12, 15, 6, 4
 def ground(): P = {'shingle%d' % k: shingle(k) for k in range(2)}; P.update({'wonion%d' % k: wonion(k) for k in range(2)}); P.update({'ore%d' % k: ore(k) for k in range(2)}); P.update(c_wonion=onion_cut(), c_ore=ore_cut()); return P
 # ---------- the field. One bed is one tile; its corner is the anchor. Crops stand in two rows, so that you can walk between them
 import art_farm as FA
-def blade(s, x, y, h, bend, tones):
-    for j in range(h): q = j/max(h-1, 1); s.px(round(x+bend*q*q), y-j, tones[0] if q < .3 else tones[1] if q < .75 else tones[2])
-def plant(k, st, i, rng):
-    """one plant; its foot is the anchor"""
-    s = Spr(30, 40, 14, 32); x, y = 14, 32; r = lambda a, b: int(rng.integers(a, b+1))
-    if st == 0: s.px(x, y, 'ln2'); s.px(x+1, y, 'ws0'); s.px(x, y-1, 'wl2'); return s
-    if st == 1:
-        for a, b in {'barley': ((-2, -1), (0, 0), (2, 1)), 'onion': ((-1, -1), (1, 1))}.get(k, ()): blade(s, x+a, y, r(3, 5), b, ('pl1', 'pl2', 'gr3'))
-        if k in ('radish', 'peas'): [s.px(x+a, y+b, c) for a, b, c in ((0, 0, 'pl0'), (0, -1, 'pl1'), (-1, -2, 'gr2'), (1, -2, 'gr3'), (-2, -3, 'gr3'), (2, -3, 'gr4'), (-2, -2, 'pl2'), (2, -2, 'gr2'))]
-        return s
-    ripe = st == 3
-    if k == 'barley':
-        T = ('pa1', 'pa2', 'pa2') if ripe else ('pl1', 'pl2', 'gr3')
-        for a, b in ((-4, -2), (-2, -1), (0, 0), (2, 1), (4, 2)):
-            h = r(12, 15) if ripe else r(7, 10); blade(s, x+a, y, h, b, T)
-            if ripe:
-                hx, hy = round(x+a+b), y-h
-                for j, c in enumerate(('or4', 'or5', 'or4', 'pa1', 'ta1')): s.px(hx, hy-3+j, c); s.px(hx+1, hy-2+j, 'ta2' if j % 2 else 'pa2')
-                s.px(hx-1, hy-5, 'pa2'); s.px(hx+1, hy-6, 'pa2'); s.px(hx+2, hy-4, 'pa2')
-    elif k == 'onion':
-        for a, b in ((-2, -3), (-1, -1), (0, 1), (1, 2), (2, 4)): blade(s, x+a*.6, y-(3 if ripe else 0), r(9, 12) if ripe else r(6, 8), b, ('pl1', 'gr0', 'gr2'))
-        if ripe: m = s.disc(x, y-1, 3.4, 2.9); s.fill(m, 'or1'); s.fill(m & (s.X > x), 'or3'); s.fill(m & (s.X < x-1.5), 'bk1'); s.px(x+1, y-3, 'or5'); s.px(x, y-4, 'wh1')
-    elif k == 'radish':
-        L = ((-5, -3), (-3, -6), (0, -7), (3, -6), (5, -3)) if ripe else ((-3, -2), (-1, -4), (2, -4), (3, -2))
-        for n, (a, b) in enumerate(L):
-            m = s.disc(x+a, y+b-(2 if ripe else 0), 2.6 if ripe else 1.9, 1.9); s.fill(m, 'pl2' if n % 2 else 'gr2'); s.fill(m & (s.Y > y+b-(2 if ripe else 0)), 'pl1'); s.px(x+a+1, y+b-1-(2 if ripe else 0), 'gr4'); s.path([(x, y-2), (x+a*.6, y+b*.6)], 'pl3')
-        if ripe: m = s.disc(x, y-1, 3.2, 2.7); s.fill(m, 'rp3'); s.fill(m & (s.X > x), 'rp4'); s.fill(m & (s.Y > y), 'rp2'); s.px(x+1, y-3, 'wh3')
-    elif k == 'peas':
-        H = 19 if ripe else 11
-        pole(s, x-3, y, x, y-H, 1.4, ('sl1', 'rl2', 'rl3')); pole(s, x+4, y, x, y-H, 1.4, ('sl1', 'rl2', 'rl3'))
-        for j in range(1, H-1, 2 if ripe else 3):
-            a = round(3.4*math.sin(j*1.1+i)*(1-j/H*.5)); m = s.disc(x+a, y-j, 2.2, 1.7); s.fill(m, ('pl2', 'gr2', 'pl1')[j % 3]); s.px(x+a+1, y-j-1, 'gr4')
-        if ripe:
-            for a, b in ((-4, -6), (3, -9), (-1, -13), (4, -4)): [s.px(x+a+c, y+b+d, t) for c, d, t in ((0, 0, 'gr5'), (0, 1, 'gr4'), (1, 1, 'gr5'), (1, 2, 'gr3'), (0, -1, 'pl0'))]
-        else: [s.px(x+a, y+b, 'wh3') for a, b in ((-2, -7), (3, -5))]
-    return s
-def soft(q):
-    """a leafy plant gets a green edge, not a brown one"""
-    a = q.a; m = a >= 0; p = np.pad(m, 1); e = ~m & (p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]); q.a[e] = C['pl0']; return q
-def row(k, st, r):
-    """three plants of one row, drawn from the bed's left corner"""
-    s = Spr(64, 60, 16, 44); rng = np.random.default_rng(st*7+r*3+len(k)); v = (.27, .77)[r]
-    for i, u in enumerate((.86, .52, .18)): q = plant(k, st, i, rng); x, y = s.P(u+rng.uniform(-.04, .04), v); s.blit(q if st < 2 else soft(q) if k == 'peas' else q.outline(), round(x), round(y))
-    if st == 4: pass
-    return s.trim()
-def withered(r):
-    s = Spr(64, 60, 16, 44); rng = np.random.default_rng(40+r)
-    for u in (.86, .52, .18):
-        q = Spr(30, 40, 14, 32); [blade(q, 14+a, 32, int(rng.integers(3, 6)), b, ('ta0', 'ta1', 'ta2')) for a, b in ((-2, -4), (0, 3), (2, 4))]; x, y = s.P(u, (.27, .77)[r]); s.blit(q.outline(), round(x), round(y))
-    return s.trim()
 def bed(wet): return FA.soil(0, wet).trim()
-def rim(side):
-    """grass creeping over one side of a bed. Only drawn where no other bed touches it"""
-    return FA.soil_edge(side, 1).trim()
 def field():
-    P = {'bed0': bed(False), 'bed1': bed(True)}; P.update({'rim_'+q: rim(q) for q in ('vb', 'ub', 'uf', 'vf')})
-    for k in ('radish', 'peas', 'barley', 'onion'):
-        for st in range(4):
-            for r in range(2): P['cr_%s%d_%d' % (k, st, r)] = row(k, st, r)
-    for r in range(2): P['cr_dead_%d' % r] = withered(r)
-    return P
+    """the soil; what grows in it is drawn in art_crops"""
+    import art_crops as AC
+    P = {'bed0': bed(False), 'bed1': bed(True)}; P.update({'rim_'+q: AC.grass(q) for q in ('vb', 'ub', 'uf', 'vf')}); P.update(AC.everything()); return P
 # ---------- buildings of the yard
 def heap_box(state='', t=False):
     """four posts, sticks laid crosswise between them, and what is rotting inside"""

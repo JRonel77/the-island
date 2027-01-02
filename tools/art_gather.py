@@ -162,11 +162,12 @@ def icons():
 K = dict(d='sk0', s='sk1', S='sk2', W='wh0', c='wh1', b='rl1', h='wl4', m='wl2')
 SAXE = dict(back=(['..dsS...', '.ddsSS..', '.dsscSW.', '..dbcS..', '...bc...', '..hm....', '...hm...', '...hm...', '....hm..', '....hm..', '.....hm.', '.....hm.', '......hm'], 7, 12),
             up=(['...dsS.', '..ddsSW', '..dscSW', '..bcsS.', '..bc...', '..hm...', '.hm....', '.hm....', '.hm....', 'hm.....', 'hm.....', 'hm.....'], 0, 11),
+            mid=(['......bds...', '......bcssS.', '.....hmcssSW', '....hm..sSSW', '...hm....SW.', '..hm........', '.hm.........', 'hm..........'], 0, 7),
             fwd=(['.........dds.', 'hhh.....bcssS', 'mmmhhhhhcbssS', '...mmmmmbcsSS', '.........sSSW', '..........SW.'], 0, 2))
 def farmer():
     out = {}
     for face, back, flip in (('se', 0, 0), ('sw', 0, 1), ('ne', 1, 0), ('nw', 1, 1)):
-        for i, (d, sw, h, bb) in enumerate((('back', (1, 8), (2, 8), 1), ('up', (8, 7), (9, 7), 1), ('fwd', (12, 15-2*back), (13, 15-2*back), 0))): out['f_%s_sax%d' % (face, i)] = AF.pose(back, flip, AF_tool(d), None, bb, h, swing=sw, legs=((-1, 0, 0), (1, 0, 0)))
+        for i, (d, sw, h, bb) in enumerate((('back', (1, 8), (2, 8), 1), ('up', (8, 7), (9, 7), 1), ('fwd', (12, 15-2*back), (13, 15-2*back), 0), ('mid', (11, 11-back), (12, 11-back), 0))): out['f_%s_sax%d' % (face, i)] = AF.pose(back, flip, AF_tool(d), None, bb, h, swing=sw, legs=((-1, 0, 0), (1, 0, 0)))
         for i, hands in enumerate(((11, 19), (9, 17))): out['f_%s_kneel%d' % (face, i)] = kneel(back, flip, hands)
     return out
 def kneel(back, flip, hands):

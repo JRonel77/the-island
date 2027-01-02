@@ -106,15 +106,13 @@ def half(kind, side):
 def hearths(V=4.65):
     """what a fireplace adds to the empty room, for a cabin with a side room on the right: only the points that differ. Anchor: the left corner of the cabin"""
     base = LO.inside(); P = {}
-    for n, a in (('h', ('h',)), ('c', ('c',)), *(('f%d' % i, ('c', i)) for i in range(3))):
+    for n, a in (('h', ('h',)), ('c', ('c',)), ('f0', ('c', 0))):
         q = LO.inside(*a); o = Spr(q.w, q.h, q.ox, q.oy); dx, dy = int(base.ox-q.ox), int(base.oy-q.oy); b = np.full((q.h, q.w), -1)
         for j in range(q.h):
             for i in range(q.w):
                 y, x = j+dy, i+dx
                 if 0 <= y < base.h and 0 <= x < base.w: b[j, i] = base.a[y, x]
         m = q.a != b; o.a[m] = q.a[m]; P['cabin_fire_'+n] = o.trim()
-    f = [P['cabin_fire_f%d' % i] for i in range(3)]; x0, y0, x1, y1 = max(q.ox for q in f), max(q.oy for q in f), max(q.w-q.ox for q in f), max(q.h-q.oy for q in f)        # the three pictures of the fire take turns, so they are of one size
-    for i, q in enumerate(f): o = P['cabin_fire_f%d' % i] = Spr(int(round(x0+x1)), int(round(y0+y1)), x0, y0); o.blit(q, int(round(x0)), int(round(y0)))
     return P
 WAYS = [(n, o) for n in (0, 1, 2) for o in range(n+1)]                           # a storage hut with n bays; the side room starts at bay o
 def pictures(x_=lambda A, B, f: f()):

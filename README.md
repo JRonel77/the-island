@@ -8,7 +8,7 @@ A farming and crafting game on an island, in pixel art. You wash ashore with a f
 
 **[Read the guide](https://jronel77.github.io/the-island/guide/)** · [Install](#install) · [Your first day](#your-first-day) · [Controls](#controls) · [What you can do](#what-you-can-do) · [Updates](#updates) · [Coming next](#coming-next)
 
-> **Only the browser version is up to date.** It is version 0.3.0. The Windows and Mac downloads are still version 0.1.0, without the goals that teach you how to live and eat, side rooms, lasting food and the other new things. To get the newest game, play in the browser.
+> **Version 0.4.0 is here, for the browser, Windows and Mac.** The Windows and Mac downloads are new too. If you have an older one, download it again. Your saves stay on your computer.
 
 > **Early prototype.** You can play it now, but things will change, some parts are missing, and you may meet bugs.
 
@@ -16,7 +16,7 @@ A farming and crafting game on an island, in pixel art. You wash ashore with a f
 
 ### Any computer, in the browser
 
-The newest version, 0.3.0. Nothing to install.
+Version 0.4.0. Nothing to install.
 
 1. Open the [play page](https://jronel77.github.io/the-island/).
 2. Click **Step ashore**.
@@ -24,7 +24,7 @@ The newest version, 0.3.0. Nothing to install.
 
 ### Windows 10 or 11
 
-64-bit, 153 MB. This download is the older version 0.1.0. Only the browser version has the newest update. **[Download for Windows](https://github.com/JRonel77/the-island/releases/download/v0.1.0/The-Island-Windows.zip)**
+Version 0.4.0, 64-bit, 153 MB. **[Download for Windows](https://github.com/JRonel77/the-island/releases/download/v0.4.0/The-Island-Windows.zip)**
 
 1. Download the zip.
 2. Right-click it and choose **Extract All**. The game does not start from inside the zip.
@@ -33,7 +33,7 @@ The newest version, 0.3.0. Nothing to install.
 
 ### Mac with an Apple chip
 
-M1 or newer, macOS 13 or newer, 115 MB. This download is the older version 0.1.0. Only the browser version has the newest update. **[Download for Mac](https://github.com/JRonel77/the-island/releases/download/v0.1.0/The-Island-Mac-Apple-silicon.zip)**
+Version 0.4.0, M1 or newer, macOS 13 or newer, 115 MB. **[Download for Mac](https://github.com/JRonel77/the-island/releases/download/v0.4.0/The-Island-Mac-Apple-silicon.zip)**
 
 1. Download the zip, open it, and drag **The Island** into Applications.
 2. Double-click the game. macOS says it could not check it. Click **Done**, not Move to Trash.
@@ -45,7 +45,7 @@ M1 or newer, macOS 13 or newer, 115 MB. This download is the older version 0.1.0
 There is no download for these yet.
 
 1. Click the Apple menu, then **About This Mac**. If it says Intel, this is you.
-2. Play on the [play page](https://jronel77.github.io/the-island/). It is the newest version.
+2. Play on the [play page](https://jronel77.github.io/the-island/). It is the same version.
 
 ### iPhone and iPad
 
@@ -65,14 +65,14 @@ Not tested on a real one yet. Tell us how it goes.
 
 ### Your saves
 
-The game saves by itself, on your own device. Clearing your browser data deletes browser saves, and some phones do it after a week or more without a visit. To keep a copy or move to another device: **Save data**, **To a file**, then **From a file** on the other device. Do not move a browser save into the Windows or Mac download for now: the older version cannot read side rooms and drops them.
+The game saves by itself, on your own device. Clearing your browser data deletes browser saves, and some phones do it after a week or more without a visit. To keep a copy or move to another device: **Save data**, **To a file**, then **From a file** on the other device. This works between the browser and the downloads too. Use the same version on both sides: an older one drops what it does not know.
 
 ## Your first day
 
 You start at Home Bay, beside the beach.
 
 1. **Collect.** Walk along the beach. Pick up sticks, stones and driftwood, and pull nettles. Your hands carry 20 kg.
-2. **Make cord and a knife.** Press **C**, or on a phone tap Bag, then Make. Two nettle stalks make a cord, one stone makes a knife.
+2. **Make cord and a knife.** Press **C**, or on a phone tap Make. Two nettle stalks make a cord, one stone makes a knife.
 3. **Make an axe.** One stone becomes the axe head. Add a stick and two cords. Now you can chop trees.
 4. **Light a fire.** 4 sticks, 6 stones and a cord. Keep feeding it: a stick burns 45 minutes, driftwood over 7 hours. Fresh logs are too wet to burn.
 5. **Find food and water.** At low water, dig clams out of the sand and spear fish in the rock pools. A spear is 2 sticks and a cord, made at the fire. Roast your catch. Drink from streams, not from the sea.
@@ -86,14 +86,17 @@ You start at Home Bay, beside the beach.
 |---|---|---|
 | Walk | Arrow keys, WASD, or click a spot | Tap a spot |
 | Use or pick up | E, Space, or click the thing | Tap the thing |
+| Go to the next thing in reach | Q | Tap the number beside its name |
+| See everything you can use | Hold Tab | The eye, top right |
 | Bag | B | Bag, top right |
-| Make things | C | Bag, then Make |
+| Make things | C | Make, top right |
 | Use a quick slot | 1 to 6 | Tap the slot at the bottom |
 | Map, and walk to a place | M | Map, top right |
-| Eat, sleep, wait | V | Tap the four bars |
+| Walk faster to a place | Hold Space on the way | Tap the line that says where you go |
+| Eat, sleep, wait | V | Body, or tap the four bars |
 | Move, turn or remove a building | E on it. R turns it | Tap the building |
-| Help, saves, title page | H | ?, top right |
-| Sound on or off | N | Title page |
+| Saves, sound, goals, help | H | Menu, top right |
+| Sound on or off | N | Menu |
 
 Four bars at the top left: food, water, rest and warmth. Low bars make work take longer. You cannot die. If a bar runs out you faint, lose five hours and wake at home.
 
@@ -114,7 +117,23 @@ Four bars at the top left: food, water, rest and warmth. Low bars make work take
 
 ## Updates
 
-In the browser, reload the page to get the newest version. The Windows and Mac downloads were not updated this time.
+In the browser, reload the page to get the newest version. On Windows and Mac, download the new zip and use it in place of the old one.
+
+### 0.4.0, 2 January 2027
+
+For the browser, Windows and Mac. Windows and buttons are much easier to read, and the island looks and sounds more alive.
+
+- Every window follows the same rules: a box means you can press it, gold is what E will do, and what is missing is said once
+- One press takes everything from a rack or kiln, and one press gives the fire enough wood until morning
+- You click what you see. Q goes to the next thing in reach, and holding Tab shows everything you can use, with names
+- On a phone: bigger buttons, lists that scroll with a swipe, and buttons to cancel and to walk faster
+- A Menu page with saves, sound and goals, and a Walk there button on the map
+- Rain leaves wet ground and puddles that mirror, and you leave footprints
+- Shadows follow the sun, and a fire lights the camp and throws shadows at night
+- New crops for every stage, new flames and smoke, and your house shows what you own
+- Footsteps sound like the ground you walk on, and there is a volume slider
+- The note tells you in time how to get ready for winter
+- Clicking now works high on Fire Mountain
 
 ### 0.3.0, 1 January 2027
 

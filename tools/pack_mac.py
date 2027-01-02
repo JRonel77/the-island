@@ -2,7 +2,7 @@
 Result: send/The Island for Mac (Apple silicon).zip or (Intel).zip. The seal is made on this Mac without an Apple account, so macOS asks before the first start."""
 import sys, plistlib, shutil, pathlib, subprocess, time
 from art_appicon import at, png
-ROOT = pathlib.Path(__file__).resolve().parent.parent; NAME, VER = 'The Island', '0.1.0'; t0 = time.time(); run = lambda *a: subprocess.run([str(x) for x in a], check=True)
+ROOT = pathlib.Path(__file__).resolve().parent.parent; NAME, VER = 'The Island', '0.4.0'; t0 = time.time(); run = lambda *a: subprocess.run([str(x) for x in a], check=True)
 README = """THE ISLAND
 
 1. Unzip, then drag "The Island" into your Applications folder.
@@ -14,7 +14,7 @@ README = """THE ISLAND
    (On macOS 13 or 14: right-click the app, choose Open, then Open again.)
    This is needed only once.
 
-H shows the keys. The game saves itself. It needs no internet.
+H opens the menu with all keys. The game saves itself. It needs no internet.
 For macOS 13 or newer, on a Mac with %s.
 """
 if __name__ == '__main__':

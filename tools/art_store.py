@@ -86,11 +86,11 @@ def mound(t, seed, bits=()):
     for x, y, a, b in ((12, 13, 7, 5), (22, 13, 7, 5), (17, 10, 7.5, 5.4)): m = s.disc(x, y, a, b); s.fill(m, t[1]); s.fill(m & (s.X < x-2), t[0]); s.fill(m & (s.X > x) & (s.Y < y), t[2])
     for _ in range(9): x, y = rng.integers(8, 27), rng.integers(8, 18); s.a[y, x] >= 0 and s.px(x, y, t[int(rng.integers(0, 3))])
     return s.outline().trim()
-DIG = dict(up=(['.........h', '........hm', '.......hm.', '......hm..', '.....hm...', '....hm....', '...hm.....', '..hm......', '.hm.......'], 5, 4), fwd=(['h.........', 'hm........', '.hm.......', '..hm......', '...hm.....', '....hm....', '.....hm...', '......hm..', '.......hK.', '........K.'], 2, 2))
+DIG = dict(mid=(['hhh.......', 'mmmhhh....', '...mmmhhh.', '......mmhK', '.........K'], 3, 1), up=(['.........h', '........hm', '.......hm.', '......hm..', '.....hm...', '....hm....', '...hm.....', '..hm......', '.hm.......'], 5, 4), fwd=(['h.........', 'hm........', '.hm.......', '..hm......', '...hm.....', '....hm....', '.....hm...', '......hm..', '.......hK.', '........K.'], 2, 2))
 def farmer():
     out = {}; K0 = AF.K; AF.K = dict(K0, K='ln2')
     for face, back, flip in (('se', 0, 0), ('sw', 0, 1), ('ne', 1, 0), ('nw', 1, 1)):
-        for i, (d, sw, h, bb) in enumerate((('up', (9, 11), (10, 11), 1), ('fwd', (11, 17-2*back), (12, 18-2*back), 0))): out['f_%s_dig%d' % (face, i)] = AF.pose(back, flip, DIG[d], None, bb, h, swing=sw, legs=((-1, 0, 0), (1, 0, 0)))
+        for i, (d, sw, h, bb) in enumerate((('up', (9, 11), (10, 11), 1), ('fwd', (11, 17-2*back), (12, 18-2*back), 0), ('mid', (10, 14-back), (11, 14-back), 0))): out['f_%s_dig%d' % (face, i)] = AF.pose(back, flip, DIG[d], None, bb, h, swing=sw, legs=((-1, 0, 0), (1, 0, 0)))
     AF.K = K0; return out
 G = dict(AH.G, j='rp1', J='wl2', i='or0', z='ws2', Z='ws4', D='sg0' if 'sg0' in C else 'te0')
 I = dict(
